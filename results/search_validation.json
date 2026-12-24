@@ -1,0 +1,10 @@
+{
+  "number_plant": 15,
+  "planted_min_adjusted_R2": 0.58949984746988,
+  "correct_offsets": 180,
+  "total_offsets": 180,
+  "shuffled_controls": 50,
+  "maximum_shuffled_adjusted_R2": 0.02176290271490211,
+  "absent_seed_controls": 30,
+  "maximum_absent_adjusted_R2": 0.01904852035235083
+}

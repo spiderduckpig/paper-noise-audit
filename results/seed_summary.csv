@@ -1,0 +1,6 @@
+file,answers,eligible,random_text,random_text_parsed,any_literal,random_state,random_state_first42,random_state_any42,either,either_first42,either_any42,rng,rng_first42,rng_any42
+instruction0.parquet,100000,99874,2440,2440,152,107,96,96,152,113,113,45,17,17
+instruction1.parquet,100000,99964,1819,1819,75,63,54,54,75,62,62,14,10,10
+exercise.json,27224,27224,817,807,173,115,100,100,173,105,105,58,5,5
+package0.parquet,85472,81945,14663,14628,1997,1350,836,837,1997,1087,1094,698,285,285
+package1.parquet,85471,84093,13013,12976,591,331,137,138,591,197,198,267,62,62

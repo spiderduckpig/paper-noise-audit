@@ -1,0 +1,4 @@
+figure,direct,within_radius,n,max_pixels,shuffles,mean_shuffle_within,max_shuffle_within
+4,115,120,120,2.23606797749979,10000,35.907,55
+5,102,120,120,2.0,10000,55.2383,74
+6,120,120,120,0.0,10000,37.9336,56

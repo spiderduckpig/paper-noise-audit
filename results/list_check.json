@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Blacklight",
+    "download": "https://blacklight.science/posts/papers-report-rng-data/data/seeded_in_paper.csv",
+    "sha256": "5b4047ad63c903051d7467da4588004873b3ce424a8be634a8fa9a114dc52c7d",
+    "rows": 500,
+    "matched_rows": {
+      "firms": 0,
+      "advertising": 0,
+      "buying": 0,
+      "teachers": 0,
+      "students": 0,
+      "CKD": 0
+    }
+  },
+  {
+    "name": "Metascience Observatory",
+    "download": "https://metascienceobservatory.org/scaling-forensic-metascience/findings/projects/europepmc-rng/csv",
+    "sha256": "b9318daf81eebb42f7e778fa26cb01ce788dd9603d3367af4cb8e5c4318e148c",
+    "rows": 419,
+    "matched_rows": {
+      "firms": 0,
+      "advertising": 0,
+      "buying": 0,
+      "teachers": 0,
+      "students": 0,
+      "CKD": 0
+    }
+  }
+]

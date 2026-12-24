@@ -1,0 +1,81 @@
+{
+  "profiles": {
+    "all_cells": 4504,
+    "percent_thresholds": 32,
+    "unique_first_300": 30,
+    "test_correct": 2104,
+    "test_n": 2104,
+    "wrong_seed_best_same_normal_skip": 0.2775310834813499,
+    "wrong_seed_best_same_uniform_skip": 0.28063943161634103,
+    "one_uniform_late": 0.2622113676731794,
+    "no_skip": 0.2642095914742451,
+    "uniform_start": 32796,
+    "normal_skip": 25898
+  },
+  "routing": {
+    "exits_in_instrument": 5,
+    "failed_screen": 329,
+    "all_profiles": 329,
+    "post_exit_cells": 2632,
+    "response_cells_after_screen_before_profile": 0,
+    "sq1_zero_age": 20,
+    "sq2_usage_code_2_5": 35,
+    "sq5_product_category": 78
+  },
+  "raw": {
+    "raw_measures": 36108,
+    "raw_ratings": 21969,
+    "raw_blank": 14139,
+    "raw_digest": "eb136b763a7d6cac85c5d03e0b80c07821027f41adfcb8651265c64841ed5087",
+    "qualified_digest": "d9f2d23879bdb786b93be85d9850a9520947505a012765310d0d198643612e03",
+    "qualification_matches": 1003,
+    "best_other_shuffle_matches": 573,
+    "screen_category_approx_matches": 996,
+    "screen_category_exceptions": [
+      0,
+      0,
+      0,
+      3,
+      2,
+      2,
+      0
+    ],
+    "selected_rows": 54,
+    "quality_grid": 1944,
+    "quality_digest": "13b1eb0e14dc43a172a4685fbf3edf8c2293e1284138e551b834ca6f50528322",
+    "quality_nonmissing": 1701,
+    "quality_blank": 243,
+    "properties": {
+      "ads_raw": {
+        "created": "2026-03-19T10:57:41Z",
+        "modified": "2026-03-19T11:07:27Z"
+      },
+      "ads_clean": {
+        "created": "2026-03-19T10:30:41Z",
+        "modified": "2026-03-19T11:08:12Z"
+      }
+    },
+    "date_seeds": 1096,
+    "date_overlap": {
+      "20260318": 4,
+      "20260319": 54,
+      "20260320": 4
+    },
+    "other_date_max": 12,
+    "other_date_max_grid_fraction_on_fixed_positions": 0.2638888888888889
+  },
+  "profile_copies": {
+    "quality": {
+      "rows": 54,
+      "overlaps": 0,
+      "shuffles": 100,
+      "mean": 0.78
+    },
+    "screen": {
+      "rows": 329,
+      "overlaps": 3,
+      "shuffles": 100,
+      "mean": 3.5
+    }
+  }
+}

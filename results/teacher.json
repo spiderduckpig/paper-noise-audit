@@ -1,0 +1,117 @@
+{
+  "administrative": 360,
+  "baseline": 2880,
+  "sha256": "92e90053bc59d191446bddd2363ffbbc37da9746cd7bedad43cc6c4a620cf39d",
+  "wrong_seed_max": 0.23541666666666666,
+  "score_max_abs_difference": 0.005000000000002558,
+  "correlations": {
+    "figure_matches": 15,
+    "table_matches": 4,
+    "post_table_matches": 3,
+    "below_point70": 4
+  },
+  "between": {
+    "subtract saved scores": {
+      "U_experimental": 2751.5,
+      "p": 5.834914075824408e-07,
+      "A": 0.7643055555555556
+    },
+    "stored two decimal delta": {
+      "U_experimental": 2753.5,
+      "p": 5.469809107628308e-07,
+      "A": 0.7648611111111111
+    },
+    "scored integer totals": {
+      "U_experimental": 2758.0,
+      "p": 4.6859057052409247e-07,
+      "A": 0.7661111111111111
+    },
+    "unreversed integer totals": {
+      "U_experimental": 2625.0,
+      "p": 1.3434223283629576e-05,
+      "A": 0.7291666666666666
+    }
+  },
+  "marker_checks": {
+    "total": 360,
+    "radius": 2.23606797749979,
+    "within_radius": 360,
+    "direct": 337,
+    "shuffles": 10000,
+    "shuffle_mean_within": 129.0789,
+    "shuffle_max_within": 165,
+    "shuffle_max_direct": 116
+  },
+  "factor_checks": {
+    "unrotated_PCA_best_RMSE": 0.269074656691345,
+    "diagnostics": [
+      {
+        "time": "baseline",
+        "correlation": "Pearson",
+        "kmo": 0.9325343123006151,
+        "printed_kmo": 0.926,
+        "bartlett": 2667.0129728658203,
+        "printed_bartlett": 2601.21,
+        "df": 276,
+        "eigen_1": 10.29768847840044,
+        "eigen_2": 4.740830757094704,
+        "eigen_3": 3.1782445036365883
+      },
+      {
+        "time": "baseline",
+        "correlation": "Spearman",
+        "kmo": 0.932991389241237,
+        "printed_kmo": 0.926,
+        "bartlett": 2652.0939401822934,
+        "printed_bartlett": 2601.21,
+        "df": 276,
+        "eigen_1": 10.290053078567112,
+        "eigen_2": 4.727492642435976,
+        "eigen_3": 3.163673833204117
+      },
+      {
+        "time": "post",
+        "correlation": "Pearson",
+        "kmo": 0.9146208709835588,
+        "printed_kmo": 0.926,
+        "bartlett": 2031.2287613629435,
+        "printed_bartlett": 2601.21,
+        "df": 276,
+        "eigen_1": 9.066113853909819,
+        "eigen_2": 4.302134610019972,
+        "eigen_3": 2.9411146201272054
+      },
+      {
+        "time": "post",
+        "correlation": "Spearman",
+        "kmo": 0.9143007674611762,
+        "printed_kmo": 0.926,
+        "bartlett": 2031.4264298104156,
+        "printed_bartlett": 2601.21,
+        "df": 276,
+        "eigen_1": 9.073501398850459,
+        "eigen_2": 4.291124039005917,
+        "eigen_3": 2.9437103770768642
+      }
+    ]
+  },
+  "usage": {
+    "weeks": 16,
+    "mean": 28.6875,
+    "sd": 3.28062494046485,
+    "totals": {
+      "all": {
+        "sessions": 459,
+        "events_total": 2723,
+        "events_offline": 757,
+        "events_lost": 17
+      },
+      "toolkit_flagged": {
+        "sessions": 73,
+        "events_total": 472,
+        "events_offline": 138,
+        "events_lost": 2
+      }
+    }
+  }
+}

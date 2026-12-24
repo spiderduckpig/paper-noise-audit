@@ -1,0 +1,105 @@
+{
+  "positions": 459,
+  "metrics": 4590,
+  "sha256": "9204d36d1277e8623ec0b6e51693019d8070cf296e9290fc8ce9fbb19a61cc37",
+  "controls": {
+    "slots": 160,
+    "seed_11": {
+      "same_duration": 160,
+      "same_ten_fields": 160
+    },
+    "alternatives": 255,
+    "alternative_max": {
+      "same_duration": 2,
+      "same_ten_fields": 0
+    },
+    "one_uniform_late": {
+      "same_duration": 9,
+      "same_ten_fields": 9
+    }
+  },
+  "plots": {
+    "fig9_max_rounding": 0.019230769230759392,
+    "fig8_estimated_first_three": [
+      10.313033556648294,
+      4.754570343186713,
+      3.1782897304140256
+    ],
+    "fig8_check": {
+      "baseline": {
+        "max_abs_error_pixels": 0.37120037189416166,
+        "within_one_pixel": 24,
+        "first_three": [
+          10.297688478400437,
+          4.740830757094704,
+          3.178244503636586
+        ]
+      },
+      "post": {
+        "max_abs_error_pixels": 30.060945783721536,
+        "within_one_pixel": 1,
+        "first_three": [
+          9.066113853909819,
+          4.302134610019973,
+          2.9411146201272085
+        ]
+      }
+    }
+  },
+  "trend": {
+    "n": 16,
+    "mean": 28.6875,
+    "sd": 3.28062494046485,
+    "slope": 0.1514705882352941,
+    "se": 0.17965698216526846,
+    "p": 0.4133402205502423,
+    "kendall_tau_b": 0.19148542155126763,
+    "kendall_p": 0.31563828448453257,
+    "printed": {
+      "mean": 28.9,
+      "sd": 3.1,
+      "slope": 0.34,
+      "p": 0.41,
+      "tau": 0.09,
+      "kendall_p": 0.65
+    },
+    "p_given_printed_inputs": 0.03799988771331337,
+    "p_bounds_with_rounding": [
+      0.031380898798548745,
+      0.045362445353081274
+    ]
+  },
+  "session_flags": {
+    "none": 26,
+    "several": 252,
+    "adaptive": {
+      "flagged": 334,
+      "actual_percent": 72.76688453159042,
+      "reported_percent": 48.7,
+      "compatible_session_counts": []
+    },
+    "analytics": {
+      "flagged": 312,
+      "actual_percent": 67.97385620915033,
+      "reported_percent": 35.4,
+      "compatible_session_counts": []
+    },
+    "toolkit": {
+      "flagged": 73,
+      "actual_percent": 15.904139433551197,
+      "reported_percent": 15.9,
+      "compatible_session_counts": [
+        73
+      ]
+    }
+  },
+  "theme_check": {
+    "figure10_subcodes": 12,
+    "nonempty_references": 19,
+    "codes": 240,
+    "theme": 19,
+    "participant": 0,
+    "group": 12,
+    "subcode": 5
+  }
+}

@@ -1,0 +1,16 @@
+planted,seed,reverse,mode,detected,chosen_seed,width,row_order,adjusted_R2,correct_starts,items
+legacy,123,False,affine,legacy,123,4,1,0.6839525199084882,12,12
+legacy,123,False,clipped,legacy,123,4,1,0.6285216228796099,12,12
+legacy,123,False,rank,legacy,123,4,1,0.6125328492703562,12,12
+legacy,123,False,exponential,legacy,123,4,1,0.5977711811578197,12,12
+legacy,123,False,monotone,legacy,123,4,1,0.623509951517294,12,12
+pcg,16,True,affine,pcg,16,4,-1,0.678224250499067,12,12
+pcg,16,True,clipped,pcg,16,4,-1,0.6220638732378108,12,12
+pcg,16,True,rank,pcg,16,4,-1,0.5983265706560517,12,12
+pcg,16,True,exponential,pcg,16,4,-1,0.58949984746988,12,12
+pcg,16,True,monotone,pcg,16,4,-1,0.6147074840188,12,12
+R,11,True,affine,R,11,4,-1,0.6944095498090158,12,12
+R,11,True,clipped,R,11,4,-1,0.632536619830908,12,12
+R,11,True,rank,R,11,4,-1,0.6131406225881041,12,12
+R,11,True,exponential,R,11,4,-1,0.6102109865893537,12,12
+R,11,True,monotone,R,11,4,-1,0.6252123367517921,12,12

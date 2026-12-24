@@ -1,0 +1,140 @@
+{
+  "students": {
+    "matching_cells": 12420,
+    "items_held_correct": 7089,
+    "items_held_total": 7560,
+    "ordering": [
+      {
+        "fit": 270,
+        "evaluate": 270,
+        "weights": [
+          1.0,
+          0.4061043496523073,
+          0.13148035937950764
+        ],
+        "margin": 0.0002563535160091219,
+        "orderable": 35903,
+        "discordant": 1,
+        "correct_given_sorted_GPA": 268
+      },
+      {
+        "fit": 540,
+        "evaluate": 540,
+        "weights": [
+          1.0,
+          0.4057743207339654,
+          0.1313319937577022
+        ],
+        "margin": 7.353902047132842e-05,
+        "orderable": 144149,
+        "discordant": 0,
+        "correct_given_sorted_GPA": 540
+      }
+    ],
+    "last_8_all": {
+      "top_blocks": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "diagonal": [
+        0.7401279560998123,
+        0.7633665015421736,
+        0.732542727406274,
+        0.7766881973758402,
+        0.7573191665330015,
+        0.747815782194317,
+        0.7590089936243299,
+        0.7904003459670222
+      ],
+      "mean": 0.7584087088428464
+    },
+    "last_8_second_half": {
+      "top_blocks": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "diagonal": [
+        0.7596141179918916,
+        0.7518889194545999,
+        0.7282525910874894,
+        0.76717369548376,
+        0.7426077942647006,
+        0.6800901188255569,
+        0.7618180994993535,
+        0.7653155750413094
+      ],
+      "mean": 0.7445951139560827
+    }
+  },
+  "ckd": {
+    "source_negative": 135,
+    "source_positive": 1524,
+    "source_predictors": 51,
+    "before_split": {
+      "train": 2438,
+      "test": 610,
+      "distinct_test_source_rows": 432,
+      "negative_test": 297,
+      "positive_test": 313,
+      "negatives_in_train": 297,
+      "positives_in_train": 0,
+      "rule_correct": 610,
+      "majority_correct": 313
+    },
+    "split_first": {
+      "train": 2438,
+      "test": 332,
+      "distinct_test_source_rows": 332,
+      "negative_test": 27,
+      "positive_test": 305,
+      "negatives_in_train": 0,
+      "positives_in_train": 0,
+      "rule_correct": 305,
+      "majority_correct": 305
+    },
+    "seeds_matching_counts": 33,
+    "min_matching_overlap": 297,
+    "max_matching_overlap": 297
+  },
+  "firms": {
+    "items": 29,
+    "cells": 8932,
+    "min_residual_r": 0.8175816822267106,
+    "contiguous": {
+      "separated": 0,
+      "training_rows": 308,
+      "test_correct": 0,
+      "test_size": 0
+    },
+    "gapped": {
+      "separated": 29,
+      "training_rows": 308,
+      "test_correct": 0,
+      "test_size": 0
+    },
+    "gapped_split": {
+      "separated": 29,
+      "training_rows": 150,
+      "test_correct": 4395,
+      "test_size": 4582
+    },
+    "wrong_seed": {
+      "separated": 0,
+      "training_rows": 308,
+      "test_correct": 0,
+      "test_size": 0
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "firms": {
+    "path": "survey/files/7658kzpxsk_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/7658kzpxsk/1",
+    "url": "https://data.mendeley.com/public-files/datasets/7658kzpxsk/files/23fee59f-a6a0-4f65-a2ec-705dbae95c25/file_downloaded",
+    "size": 50324,
+    "sha256": "36e48721f786cc72556fd8687269d711f2fce4e09b1e69ce1ce99acec934b25d",
+    "filename": "GREEN PAPER DATA.xlsx"
+  },
+  "ads_clean": {
+    "path": "survey/files/m3n2zwc7tz_1_1.xlsx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/dc1c41df-ac7b-4b7b-b68d-3b06b850fb89/file_downloaded",
+    "size": 102950,
+    "sha256": "4022a94756593aa64add1b5b143bbed00fd5962d7d5e1bce147c2fdb63953446",
+    "filename": "Cleaned data.xlsx"
+  },
+  "ads_codes": {
+    "path": "survey/m3n2zwc7tz_1_code.docx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/9696bdd2-bf4d-48e3-8c8f-cb9184d876cd/file_downloaded",
+    "size": 37912,
+    "sha256": "2a544f90706936f24bcce43bfec0b87707ef715239490e604d9e9553328a4b29",
+    "filename": "codebook.docx"
+  },
+  "ads_consent": {
+    "path": "survey/m3n2zwc7tz_1_consent.docx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/2f996f5d-9a8b-4685-af30-0a343d9a82a0/file_downloaded",
+    "size": 18995,
+    "sha256": "774d053641411e4a91cb1b64059c9aa90588b49902d6c1273ee4698b54959c7e",
+    "filename": "INFORMED CONSENT FORM.docx"
+  },
+  "ads_items": {
+    "path": "survey/m3n2zwc7tz_1_items.docx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/88253049-5e40-4f83-91fd-2aa40c084bef/file_downloaded",
+    "size": 30383,
+    "sha256": "14869496c2e55e943f41d11bd715b42d2b49dcd64e332c8add30ac9e59474598",
+    "filename": "Questionnaire _ EN.docx"
+  },
+  "ads_raw": {
+    "path": "survey/files/m3n2zwc7tz_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/9cb2ef59-b767-4d03-9d06-ff093196a843/file_downloaded",
+    "size": 137573,
+    "sha256": "1f512f2ccd4409ca96738e85a1de443281c61ce7557be5159d3fd16e476e4c4e",
+    "filename": "Raw data.xlsx"
+  },
+  "ads_readme": {
+    "path": "survey/m3n2zwc7tz_1_READ.docx",
+    "source": "https://data.mendeley.com/datasets/m3n2zwc7tz/1",
+    "url": "https://data.mendeley.com/public-files/datasets/m3n2zwc7tz/files/c9453cc2-de77-451c-8071-cf595565e185/file_downloaded",
+    "size": 16007,
+    "sha256": "b842064c68f5f77d5212e8fabe3e95d0e8746c28bf137d1b6ada2560db7f8762",
+    "filename": "README.docx"
+  },
+  "buy_new": {
+    "path": "survey/files/9kb3djy4r5_2_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/2",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/040a561a-d892-4c04-9eb7-03139309d99a/file_downloaded",
+    "size": 91589,
+    "sha256": "8e9125a506acd2cd1c1458362ed9a5d84eac65b2f6d5eb3eaa8ef55d4a008bb0",
+    "filename": "Cleaned data.xlsx"
+  },
+  "buy_codes": {
+    "path": "survey/9kb3djy4r5_2_Code.docx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/2",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/05b35d44-707d-4c0f-982d-540a8df36de1/file_downloaded",
+    "size": 32018,
+    "sha256": "9ca11d8351813c2922ae24edcc6710d89244b279f07c07b11ffc6415bc34ec90",
+    "filename": "Codebook.docx"
+  },
+  "buy_consent": {
+    "path": "survey/9kb3djy4r5_2_consent.docx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/2",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/07f89140-a186-4930-8a2b-7fab9e807c8a/file_downloaded",
+    "size": 28027,
+    "sha256": "1d4753c2b4abe850b925dda1456aa28416c3ac4873a88ff6e24495f0b974df79",
+    "filename": "Informed Consent letter.docx"
+  },
+  "buy_items": {
+    "path": "survey/9kb3djy4r5_2_items.docx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/2",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/d14eb02f-bc07-4721-b596-9db829af39f8/file_downloaded",
+    "size": 44024,
+    "sha256": "5436dabfab601ea8a81d19ca4584afda80fa3406dc89f098c9790eadac24fe56",
+    "filename": "Questionnaire_EN.docx"
+  },
+  "buy_readme": {
+    "path": "survey/9kb3djy4r5_2_READ.docx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/2",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/2bbf0fc9-9e0e-4637-afec-9d0df71d627a/file_downloaded",
+    "size": 28170,
+    "sha256": "ac73f0651df8f675cca2d814bbe800ccec8e5cf9eefbd979db9ccc3ee2b4552e",
+    "filename": "README.docx"
+  },
+  "buy_old": {
+    "path": "survey/files/9kb3djy4r5_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/9kb3djy4r5/1",
+    "url": "https://data.mendeley.com/public-files/datasets/9kb3djy4r5/files/f99f1119-6b82-4235-a40c-dd8239b9eb7b/file_downloaded",
+    "size": 78878,
+    "sha256": "f14470c036bb25c6c7d3099ff7c0c303cd45c65c21b58356345abfc1e0fd3c9e",
+    "filename": "Cleaned dataset.xlsx"
+  },
+  "teach": {
+    "path": "survey/files/8mpsnnndnd_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/8mpsnnndnd/1",
+    "url": "https://data.mendeley.com/public-files/datasets/8mpsnnndnd/files/d7dbb3d0-5723-4a7b-82ed-4cab6497f204/file_downloaded",
+    "size": 147006,
+    "sha256": "dd75fde4725c3090bf31f4f6d0c926179357208c14cb46ab861ce020f64e4731",
+    "filename": "MIPSTA_full_dataset_official.xlsx"
+  },
+  "students_notes": {
+    "path": "survey/xk3k5tw3js.docx",
+    "source": "https://data.mendeley.com/datasets/xk3k5tw3js/1",
+    "url": "https://data.mendeley.com/public-files/datasets/xk3k5tw3js/files/6eaeef2e-56d6-462d-95d2-ac464311336d/file_downloaded",
+    "size": 32394,
+    "sha256": "faa4c74c2c519244708c70a8655ae7715caecc212ea4bb5a9d9e56745d8bee71",
+    "filename": "Data in Brief.docx"
+  },
+  "students": {
+    "path": "survey/files/xk3k5tw3js_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/xk3k5tw3js/1",
+    "url": "https://data.mendeley.com/public-files/datasets/xk3k5tw3js/files/7965a7de-309d-47e8-8c6a-e271c97f3b3a/file_downloaded",
+    "size": 75956,
+    "sha256": "29edb4c19ba73ec9559b96c5174ced8a67475dacbb016dadecfeff486ee42fdf",
+    "filename": "Data on work integrated learning and academic performance The mediating role of learning satisfaction.xlsx"
+  },
+  "students_later": {
+    "path": "survey/files/3dn2zgyd23_1_0.xlsx",
+    "source": "https://data.mendeley.com/datasets/3dn2zgyd23/1",
+    "url": "https://data.mendeley.com/public-files/datasets/3dn2zgyd23/files/15cc824b-45b5-43e9-b703-cb4a1f4d034a/file_downloaded",
+    "size": 51466,
+    "sha256": "ac635e940f4c78de5aaeae840168cb8334aee1b6cbda7b24cc303e11155ce2a2",
+    "filename": "Dataset WILS Scale.xlsx"
+  },
+  "ads_paper": {
+    "path": "survey/PMC13382170.xml",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13382170/",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13382170/fullTextXML",
+    "size": 76484,
+    "sha256": "c638afdffe369cade6ab3fc5cdf00afb85f046e30f97962c0d8c12effec6777b"
+  },
+  "buy_paper": {
+    "path": "survey/PMC13393708.xml",
+    "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13393708/",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13393708/fullTextXML",
+    "size": 56795,
+    "sha256": "a56b6ab9415abe6e89700f259caa66ad2b783180ee0bbcbec3472897a0b38787"
+  },
+  "teach_paper": {
+    "path": "survey/mipsta.pdf",
+    "source": "https://doi.org/10.5815/ijmecs.2026.02.11",
+    "url": "https://www.mecs-press.org/ijmecs/ijmecs-v18-n2/IJMECS-V18-N2-11.pdf",
+    "size": 1093113,
+    "sha256": "c26fc2b1683787a15175fb01cf76eb1c6246f750a2edad29b0284194b95c36fe"
+  },
+  "ckd_paper": {
+    "path": "p2",
+    "source": "https://doi.org/10.47709/brilliance.v6i2.8210",
+    "url": "https://jurnal.itscience.org/index.php/brilliance/article/download/8210/5890",
+    "size": 1092833,
+    "sha256": "d3adbd46cba1b8397efd6b50baf74d93463bc3a675514cc135f1f0d0deaa7418"
+  },
+  "ckd": {
+    "path": "kidney.csv",
+    "source": "https://www.kaggle.com/datasets/rabieelkharoua/chronic-kidney-disease-dataset-analysis",
+    "url": "https://www.kaggle.com/api/v1/datasets/download/rabieelkharoua/chronic-kidney-disease-dataset-analysis",
+    "size": 1023324,
+    "sha256": "e36788fb35b09823cdacf6303df2d37be8e4e8c7d871cdfc3736b72fec6b4746",
+    "member": "Chronic_Kidney_Dsease_data.csv"
+  }
+}

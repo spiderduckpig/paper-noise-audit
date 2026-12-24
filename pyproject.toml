@@ -1,0 +1,19 @@
+[project]
+name = "paper-noise-audit"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "defusedxml>=0.7.1",
+    "duckdb>=2.0.1",
+    "imbalanced-learn>=0.14.2",
+    "numpy>=2.5.5",
+    "openpyxl>=3.1.5",
+    "pillow>=13.0.0",
+    "pypdf>=7.4.2",
+    "pypdfium2>=5.16.0",
+    "reportlab>=5.2.0",
+    "requests>=2.34.2",
+    "scikit-learn>=1.10.0",
+    "scipy>=1.18.1",
+]

@@ -1,0 +1,234 @@
+workbook,table,fields,reported,computed,matched
+advertising,2 frequency,1 Male,256.0,256.0,1
+advertising,2 frequency,1 Female,287.0,287.0,1
+advertising,2 frequency,1 Other,8.0,8.0,1
+advertising,2 frequency,1 Prefer not to say,12.0,12.0,1
+advertising,2 frequency,2 18–24,144.0,144.0,1
+advertising,2 frequency,2 25–34,183.0,183.0,1
+advertising,2 frequency,2 35–44,114.0,114.0,1
+advertising,2 frequency,2 45–54,84.0,84.0,1
+advertising,2 frequency,2 55 or above,38.0,38.0,1
+advertising,2 frequency,3 High school or below,103.0,103.0,1
+advertising,2 frequency,3 College / Diploma,164.0,164.0,1
+advertising,2 frequency,3 Bachelor’s degree,215.0,215.0,1
+advertising,2 frequency,3 Postgraduate degree,81.0,81.0,1
+advertising,2 frequency,4 Student,94.0,94.0,1
+advertising,2 frequency,4 Office employee,193.0,193.0,1
+advertising,2 frequency,4 Business owner / Self-employed,107.0,107.0,1
+advertising,2 frequency,4 Freelancer,63.0,63.0,1
+advertising,2 frequency,4 Homemaker,29.0,29.0,1
+advertising,2 frequency,4 Other,77.0,77.0,1
+advertising,2 frequency,5 Facebook,194.0,194.0,1
+advertising,2 frequency,5 TikTok,131.0,131.0,1
+advertising,2 frequency,5 Instagram,112.0,112.0,1
+advertising,2 frequency,5 YouTube,88.0,88.0,1
+advertising,2 frequency,5 Other,38.0,38.0,1
+advertising,2 frequency,6 Celebrity,127.0,127.0,1
+advertising,2 frequency,6 Influencer / KOL,198.0,198.0,1
+advertising,2 frequency,6 Content creator / reviewer,118.0,118.0,1
+advertising,2 frequency,6 Expert / professional reviewer,78.0,78.0,1
+advertising,2 frequency,6 Other,42.0,42.0,1
+advertising,2 frequency,7 Packaged food,113.0,113.0,1
+advertising,2 frequency,7 Beverages,138.0,138.0,1
+advertising,2 frequency,7 Personal care,108.0,108.0,1
+advertising,2 frequency,7 Household products,82.0,82.0,1
+advertising,2 frequency,7 Health and hygiene products,79.0,79.0,1
+advertising,2 frequency,7 Other,43.0,43.0,1
+advertising,2 frequency,8 <1 h,38.0,38.0,1
+advertising,2 frequency,8 1–2 h,108.0,108.0,1
+advertising,2 frequency,8 2–4 h,173.0,173.0,1
+advertising,2 frequency,8 4–6 h,139.0,139.0,1
+advertising,2 frequency,8 >6 h,105.0,105.0,1
+advertising,3 standardized alpha,AUTH,0.888,0.888314565,1
+advertising,3 raw alpha,AUTH,0.888,0.888314565,1
+advertising,3 standardized alpha,BAS,0.921,0.920859196,1
+advertising,3 raw alpha,BAS,0.921,0.920794476,1
+advertising,3 standardized alpha,CONG,0.892,0.891980959,1
+advertising,3 raw alpha,CONG,0.892,0.891980959,1
+advertising,3 standardized alpha,CRED,0.888,0.888232398,1
+advertising,3 raw alpha,CRED,0.888,0.888232398,1
+advertising,3 standardized alpha,CX,0.901,0.901145904,1
+advertising,3 raw alpha,CX,0.901,0.901038889,1
+advertising,3 standardized alpha,ENG,0.908,0.908212641,1
+advertising,3 raw alpha,ENG,0.908,0.908257095,1
+advertising,3 standardized alpha,ENT,0.881,0.881050657,1
+advertising,3 raw alpha,ENT,0.881,0.881050657,1
+advertising,3 standardized alpha,EXP,0.91,0.909814945,1
+advertising,3 raw alpha,EXP,0.91,0.909814945,1
+advertising,3 standardized alpha,INF,0.887,0.887244017,1
+advertising,3 raw alpha,INF,0.887,0.887244017,1
+advertising,4 HTMT,BAS / AUTH,0.352,0.352482588,1
+advertising,4 HTMT,CONG / AUTH,0.4,0.400048984,1
+advertising,4 HTMT,CONG / BAS,0.334,0.333577198,1
+advertising,4 HTMT,CRED / AUTH,0.387,0.386587228,1
+advertising,4 HTMT,CRED / BAS,0.225,0.225034496,1
+advertising,4 HTMT,CRED / CONG,0.344,0.344436819,1
+advertising,4 HTMT,CX / AUTH,0.524,0.523917729,1
+advertising,4 HTMT,CX / BAS,0.634,0.634289272,1
+advertising,4 HTMT,CX / CONG,0.525,0.525214106,1
+advertising,4 HTMT,CX / CRED,0.487,0.486595269,1
+advertising,4 HTMT,ENG / AUTH,0.318,0.318480751,1
+advertising,4 HTMT,ENG / BAS,0.734,0.733604946,1
+advertising,4 HTMT,ENG / CONG,0.307,0.306757876,1
+advertising,4 HTMT,ENG / CRED,0.265,0.264689082,1
+advertising,4 HTMT,ENG / CX,0.625,0.625224404,1
+advertising,4 HTMT,ENT / AUTH,0.352,0.352150736,1
+advertising,4 HTMT,ENT / BAS,0.284,0.283749133,1
+advertising,4 HTMT,ENT / CONG,0.317,0.317361389,1
+advertising,4 HTMT,ENT / CRED,0.345,0.344520153,1
+advertising,4 HTMT,ENT / CX,0.49,0.490061029,1
+advertising,4 HTMT,ENT / ENG,0.27,0.269988692,1
+advertising,4 HTMT,EXP / AUTH,0.348,0.347758643,1
+advertising,4 HTMT,EXP / BAS,0.246,0.245716731,1
+advertising,4 HTMT,EXP / CONG,0.322,0.321919586,1
+advertising,4 HTMT,EXP / CRED,0.405,0.40540733,1
+advertising,4 HTMT,EXP / CX,0.437,0.437235264,1
+advertising,4 HTMT,EXP / ENG,0.276,0.276125274,1
+advertising,4 HTMT,EXP / ENT,0.304,0.30386713,1
+advertising,4 HTMT,INF / AUTH,0.418,0.418147801,1
+advertising,4 HTMT,INF / BAS,0.372,0.371628459,1
+advertising,4 HTMT,INF / CONG,0.373,0.372736066,1
+advertising,4 HTMT,INF / CRED,0.427,0.427471443,1
+advertising,4 HTMT,INF / CX,0.549,0.548539919,1
+advertising,4 HTMT,INF / ENG,0.35,0.350475895,1
+advertising,4 HTMT,INF / ENT,0.41,0.410320011,1
+advertising,4 HTMT,INF / EXP,0.304,0.303734578,1
+buy_v1,2 frequency,1 Male,183.0,183.0,1
+buy_v1,2 frequency,1 Female,377.0,377.0,1
+buy_v1,2 frequency,1 Prefer not to say / Other,29.0,29.0,1
+buy_v1,2 frequency,2 18–24,177.0,177.0,1
+buy_v1,2 frequency,2 25–34,242.0,242.0,1
+buy_v1,2 frequency,2 35–44,118.0,118.0,1
+buy_v1,2 frequency,2 45+,52.0,52.0,1
+buy_v1,2 frequency,3 High school or below,71.0,71.0,1
+buy_v1,2 frequency,3 College diploma,112.0,112.0,1
+buy_v1,2 frequency,3 Bachelor’s degree,318.0,318.0,1
+buy_v1,2 frequency,3 Postgraduate,88.0,88.0,1
+buy_v1,2 frequency,4 ≤ 10 million VND,259.0,259.0,1
+buy_v1,2 frequency,4 10–20 million VND,224.0,224.0,1
+buy_v1,2 frequency,4 > 20 million VND,106.0,106.0,1
+buy_v1,2 frequency,5 Facebook,141.0,141.0,1
+buy_v1,2 frequency,5 TikTok Shop,183.0,183.0,1
+buy_v1,2 frequency,5 Instagram,41.0,41.0,1
+buy_v1,2 frequency,5 Zalo,35.0,35.0,1
+buy_v1,2 frequency,5 Shopee Live / Shopee social features,189.0,189.0,1
+buy_v1,2 frequency,6 Less than once a month,94.0,94.0,1
+buy_v1,2 frequency,6 1–2 times/month,218.0,218.0,1
+buy_v1,2 frequency,6 3–4 times/month,165.0,165.0,1
+buy_v1,2 frequency,6 5+ times/month,112.0,112.0,1
+buy_v1,2 frequency,7 Fashion & accessories,171.0,171.0,1
+buy_v1,2 frequency,7 Cosmetics & skincare,141.0,141.0,1
+buy_v1,2 frequency,7 Household items,82.0,82.0,1
+buy_v1,2 frequency,7 Food & beverages,77.0,77.0,1
+buy_v1,2 frequency,7 Electronics & gadgets,59.0,59.0,1
+buy_v1,2 frequency,7 Mother & baby products,41.0,41.0,1
+buy_v1,2 frequency,7 Books / stationery / gifts,18.0,18.0,1
+buy_v1,3 standardized alpha,FOMO,0.774,0.775456244,0
+buy_v1,3 raw alpha,FOMO,0.774,0.775235901,0
+buy_v1,3 standardized alpha,IB,0.844,0.807055782,0
+buy_v1,3 raw alpha,IB,0.844,0.805417144,0
+buy_v1,3 standardized alpha,IG,0.795,0.838440806,0
+buy_v1,3 raw alpha,IG,0.795,0.837328493,0
+buy_v1,3 standardized alpha,PE,0.791,0.837742111,0
+buy_v1,3 raw alpha,PE,0.791,0.835514357,0
+buy_v1,3 standardized alpha,PSV,0.838,0.765058891,0
+buy_v1,3 raw alpha,PSV,0.838,0.765174423,0
+buy_v1,3 standardized alpha,SI,0.857,0.827315081,0
+buy_v1,3 raw alpha,SI,0.857,0.826827295,0
+buy_v1,3 standardized alpha,SS,0.745,0.81628426,0
+buy_v1,3 raw alpha,SS,0.745,0.816464557,0
+buy_v1,4 HTMT,IB / FOMO,0.326,0.279302917,0
+buy_v1,4 HTMT,IG / FOMO,0.345,0.316456921,0
+buy_v1,4 HTMT,IG / IB,0.77,0.710990635,0
+buy_v1,4 HTMT,PE / FOMO,0.284,0.239192689,0
+buy_v1,4 HTMT,PE / IB,0.601,0.483420594,0
+buy_v1,4 HTMT,PE / IG,0.782,0.649206799,0
+buy_v1,4 HTMT,PSV / FOMO,0.318,0.276360094,0
+buy_v1,4 HTMT,PSV / IB,0.616,0.660871549,0
+buy_v1,4 HTMT,PSV / IG,0.504,0.388701957,0
+buy_v1,4 HTMT,PSV / PE,0.267,0.198772624,0
+buy_v1,4 HTMT,SI / FOMO,0.345,0.312836991,0
+buy_v1,4 HTMT,SI / IB,0.59,0.571660503,0
+buy_v1,4 HTMT,SI / IG,0.511,0.53835612,0
+buy_v1,4 HTMT,SI / PE,0.278,0.195393465,0
+buy_v1,4 HTMT,SI / PSV,0.806,0.745156839,0
+buy_v1,4 HTMT,SS / FOMO,0.208,0.202113479,0
+buy_v1,4 HTMT,SS / IB,0.416,0.282067789,0
+buy_v1,4 HTMT,SS / IG,0.517,0.39807688,0
+buy_v1,4 HTMT,SS / PE,0.254,0.134338782,0
+buy_v1,4 HTMT,SS / PSV,0.179,0.067742453,0
+buy_v1,4 HTMT,SS / SI,0.207,0.042683428,0
+buy_v2,2 frequency,1 Male,183.0,183.0,1
+buy_v2,2 frequency,1 Female,377.0,377.0,1
+buy_v2,2 frequency,1 Prefer not to say / Other,29.0,29.0,1
+buy_v2,2 frequency,2 18–24,177.0,177.0,1
+buy_v2,2 frequency,2 25–34,242.0,242.0,1
+buy_v2,2 frequency,2 35–44,118.0,118.0,1
+buy_v2,2 frequency,2 45+,52.0,52.0,1
+buy_v2,2 frequency,3 High school or below,71.0,71.0,1
+buy_v2,2 frequency,3 College diploma,112.0,112.0,1
+buy_v2,2 frequency,3 Bachelor’s degree,318.0,318.0,1
+buy_v2,2 frequency,3 Postgraduate,88.0,88.0,1
+buy_v2,2 frequency,4 ≤ 10 million VND,259.0,259.0,1
+buy_v2,2 frequency,4 10–20 million VND,224.0,224.0,1
+buy_v2,2 frequency,4 > 20 million VND,106.0,106.0,1
+buy_v2,2 frequency,5 Facebook,141.0,141.0,1
+buy_v2,2 frequency,5 TikTok Shop,183.0,183.0,1
+buy_v2,2 frequency,5 Instagram,41.0,41.0,1
+buy_v2,2 frequency,5 Zalo,35.0,35.0,1
+buy_v2,2 frequency,5 Shopee Live / Shopee social features,189.0,189.0,1
+buy_v2,2 frequency,6 Less than once a month,94.0,94.0,1
+buy_v2,2 frequency,6 1–2 times/month,218.0,218.0,1
+buy_v2,2 frequency,6 3–4 times/month,165.0,165.0,1
+buy_v2,2 frequency,6 5+ times/month,112.0,112.0,1
+buy_v2,2 frequency,7 Fashion & accessories,171.0,171.0,1
+buy_v2,2 frequency,7 Cosmetics & skincare,141.0,141.0,1
+buy_v2,2 frequency,7 Household items,82.0,82.0,1
+buy_v2,2 frequency,7 Food & beverages,77.0,77.0,1
+buy_v2,2 frequency,7 Electronics & gadgets,59.0,59.0,1
+buy_v2,2 frequency,7 Mother & baby products,41.0,41.0,1
+buy_v2,2 frequency,7 Books / stationery / gifts,18.0,18.0,1
+buy_v2,3 standardized alpha,FOMO,0.774,0.773801642,1
+buy_v2,3 raw alpha,FOMO,0.774,0.772475823,0
+buy_v2,3 standardized alpha,HM,0.773,0.772855598,1
+buy_v2,3 raw alpha,HM,0.773,0.772997608,1
+buy_v2,3 standardized alpha,IB,0.844,0.843928138,1
+buy_v2,3 raw alpha,IB,0.844,0.826220626,0
+buy_v2,3 standardized alpha,IG,0.795,0.795249823,1
+buy_v2,3 raw alpha,IG,0.795,0.79431731,0
+buy_v2,3 standardized alpha,PE,0.791,0.790871238,1
+buy_v2,3 raw alpha,PE,0.791,0.790156233,0
+buy_v2,3 standardized alpha,PSV,0.838,0.837595624,1
+buy_v2,3 raw alpha,PSV,0.838,0.813940924,0
+buy_v2,3 standardized alpha,SI,0.857,0.856666727,1
+buy_v2,3 raw alpha,SI,0.857,0.852789997,0
+buy_v2,3 standardized alpha,SS,0.745,0.744597326,1
+buy_v2,3 raw alpha,SS,0.745,0.744142487,0
+buy_v2,4 HTMT,HM / FOMO,0.232,0.231869378,1
+buy_v2,4 HTMT,IB / FOMO,0.326,0.325971408,1
+buy_v2,4 HTMT,IB / HM,0.578,0.578490885,1
+buy_v2,4 HTMT,IG / FOMO,0.345,0.345461971,1
+buy_v2,4 HTMT,IG / HM,0.73,0.730460551,1
+buy_v2,4 HTMT,IG / IB,0.77,0.770081607,1
+buy_v2,4 HTMT,PE / FOMO,0.284,0.283768766,1
+buy_v2,4 HTMT,PE / HM,0.491,0.490707613,1
+buy_v2,4 HTMT,PE / IB,0.601,0.600552142,1
+buy_v2,4 HTMT,PE / IG,0.782,0.781994918,1
+buy_v2,4 HTMT,PSV / FOMO,0.318,0.318169784,1
+buy_v2,4 HTMT,PSV / HM,0.253,0.253357016,1
+buy_v2,4 HTMT,PSV / IB,0.616,0.616349571,1
+buy_v2,4 HTMT,PSV / IG,0.504,0.504265147,1
+buy_v2,4 HTMT,PSV / PE,0.267,0.267255006,1
+buy_v2,4 HTMT,SI / FOMO,0.345,0.344972163,1
+buy_v2,4 HTMT,SI / HM,0.298,0.298220274,1
+buy_v2,4 HTMT,SI / IB,0.59,0.58993585,1
+buy_v2,4 HTMT,SI / IG,0.511,0.511250222,1
+buy_v2,4 HTMT,SI / PE,0.278,0.278121043,1
+buy_v2,4 HTMT,SI / PSV,0.806,0.805735786,1
+buy_v2,4 HTMT,SS / FOMO,0.208,0.208122944,1
+buy_v2,4 HTMT,SS / HM,0.185,0.185154262,1
+buy_v2,4 HTMT,SS / IB,0.416,0.416252002,1
+buy_v2,4 HTMT,SS / IG,0.517,0.517240783,1
+buy_v2,4 HTMT,SS / PE,0.254,0.25443912,1
+buy_v2,4 HTMT,SS / PSV,0.179,0.179084624,1
+buy_v2,4 HTMT,SS / SI,0.207,0.207219684,1

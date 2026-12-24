@@ -1,0 +1,5 @@
+rule,rows,nonmissing,blank,matched_positions
+constant,15,540,0,540
+partial,13,225,243,468
+pattern,13,468,0,468
+extreme,13,468,0,468

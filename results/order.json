@@ -1,0 +1,316 @@
+{
+  "full_order_matches": 589,
+  "unshuffled_identity_matches": 0,
+  "total_range": [
+    589,
+    1588
+  ],
+  "top_sizes": [
+    [
+      631,
+      589
+    ],
+    [
+      630,
+      196
+    ],
+    [
+      629,
+      185
+    ],
+    [
+      627,
+      146
+    ],
+    [
+      628,
+      139
+    ]
+  ],
+  "pool_589": 34,
+  "pool_631": 589,
+  "wrong_shuffle_seed_trials": 999,
+  "wrong_shuffle_seed_max_positions": 5,
+  "ib_changes_no_interactions": [
+    50,
+    48,
+    46,
+    34
+  ],
+  "profile_max_fraction_wrong_seed": 0.3407712830463255,
+  "v1_items_max_fraction_wrong_seed": 0.3828208514116833,
+  "recognition": [
+    {
+      "file": "v1",
+      "questions": 20,
+      "candidates": 12800,
+      "seed": 100,
+      "skip": 7,
+      "score": 0.5984196015168866,
+      "rank": 1,
+      "best_other": 0.3979748556203529,
+      "rival_seed": 229,
+      "rival_skip": 14,
+      "rival_generator": "pcg"
+    },
+    {
+      "file": "v1",
+      "questions": 27,
+      "candidates": 12800,
+      "seed": 100,
+      "skip": 7,
+      "score": 0.5638688436745403,
+      "rank": 1,
+      "best_other": 0.3447807288397279,
+      "rival_seed": 181,
+      "rival_skip": 1,
+      "rival_generator": "pcg"
+    },
+    {
+      "file": "v2",
+      "questions": 20,
+      "candidates": 12800,
+      "seed": 123,
+      "skip": 8,
+      "score": 0.5183470358791634,
+      "rank": 1,
+      "best_other": 0.41313625319802405,
+      "rival_seed": 132,
+      "rival_skip": 10,
+      "rival_generator": "legacy"
+    },
+    {
+      "file": "v2",
+      "questions": 31,
+      "candidates": 12800,
+      "seed": 123,
+      "skip": 8,
+      "score": 0.397209453272688,
+      "rank": 1,
+      "best_other": 0.26648830971332826,
+      "rival_seed": 139,
+      "rival_skip": 3,
+      "rival_generator": "legacy"
+    },
+    {
+      "file": "v2 scrambled",
+      "questions": 20,
+      "candidates": 12800,
+      "seed": 123,
+      "skip": 8,
+      "score": 0.5183470358791632,
+      "rank": 1,
+      "best_other": 0.41313625319802444,
+      "rival_seed": 132,
+      "rival_skip": 10,
+      "rival_generator": "legacy"
+    },
+    {
+      "file": "v2 scrambled",
+      "questions": 31,
+      "candidates": 12800,
+      "seed": 123,
+      "skip": 8,
+      "score": 0.3972094532726877,
+      "rank": 1,
+      "best_other": 0.2664883097133282,
+      "rival_seed": 139,
+      "rival_skip": 3,
+      "rival_generator": "legacy"
+    }
+  ],
+  "simulation": {
+    "cases": 96,
+    "per_configuration": 8,
+    "candidates_per_test": 1664,
+    "rank_one": [
+      {
+        "items": 16,
+        "loading": 0.65,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.65,
+        "gap": 1,
+        "success": 0
+      },
+      {
+        "items": 16,
+        "loading": 0.84,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.84,
+        "gap": 1,
+        "success": 0
+      },
+      {
+        "items": 16,
+        "loading": 0.94,
+        "gap": 0,
+        "success": 7
+      },
+      {
+        "items": 16,
+        "loading": 0.94,
+        "gap": 1,
+        "success": 0
+      },
+      {
+        "items": 28,
+        "loading": 0.65,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.65,
+        "gap": 1,
+        "success": 0
+      },
+      {
+        "items": 28,
+        "loading": 0.84,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.84,
+        "gap": 1,
+        "success": 0
+      },
+      {
+        "items": 28,
+        "loading": 0.94,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.94,
+        "gap": 1,
+        "success": 0
+      }
+    ],
+    "max_score_with_seed_removed": 0.5648739190178763
+  },
+  "expanded": {
+    "cases": 96,
+    "per_configuration": 8,
+    "candidates_per_test": 4992,
+    "rank_one": [
+      {
+        "items": 16,
+        "loading": 0.65,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.65,
+        "gap": 1,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.84,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.84,
+        "gap": 1,
+        "success": 8
+      },
+      {
+        "items": 16,
+        "loading": 0.94,
+        "gap": 0,
+        "success": 6
+      },
+      {
+        "items": 16,
+        "loading": 0.94,
+        "gap": 1,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.65,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.65,
+        "gap": 1,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.84,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.84,
+        "gap": 1,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.94,
+        "gap": 0,
+        "success": 8
+      },
+      {
+        "items": 28,
+        "loading": 0.94,
+        "gap": 1,
+        "success": 8
+      }
+    ],
+    "max_score_with_seed_removed": 0.5531050726194962
+  },
+  "advertising_scrambled": {
+    "candidates": 38400,
+    "true_rank": 1,
+    "true": {
+      "family": "pcg",
+      "seed": 16,
+      "skip_blocks": 9,
+      "gap": 1,
+      "score": 0.7633378939451768
+    },
+    "top": [
+      {
+        "family": "pcg",
+        "seed": 16,
+        "skip_blocks": 9,
+        "gap": 1,
+        "score": 0.7633378939451768
+      },
+      {
+        "family": "legacy",
+        "seed": 246,
+        "skip_blocks": 9,
+        "gap": 0,
+        "score": 0.361547818326809
+      },
+      {
+        "family": "legacy",
+        "seed": 221,
+        "skip_blocks": 3,
+        "gap": 1,
+        "score": 0.32161997837534645
+      }
+    ]
+  }
+}

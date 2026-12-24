@@ -1,0 +1,19 @@
+corpus,api,filter,n,seed_0,seed_42,seed_1,seed_7,seed_11,seed_16,seed_123,other
+OpenCodeInstruct,rng,included,59,24,27,5,1,0,0,1,1
+OpenCodeInstruct,rng,unique shape,59,24,27,5,1,0,0,1,1
+OpenCodeInstruct,rng,no 42 in prompt,59,24,27,5,1,0,0,1,1
+OpenCodeInstruct,random_state,included,170,18,150,1,0,0,0,1,0
+OpenCodeInstruct,random_state,unique shape,170,18,150,1,0,0,0,1,0
+OpenCodeInstruct,random_state,no 42 in prompt,169,18,149,1,0,0,0,1,0
+CodeExercise,rng,included,58,45,5,5,0,0,0,3,0
+CodeExercise,rng,unique shape,58,45,5,5,0,0,0,3,0
+CodeExercise,rng,no 42 in prompt,58,45,5,5,0,0,0,3,0
+CodeExercise,random_state,included,115,14,100,1,0,0,0,0,0
+CodeExercise,random_state,unique shape,115,14,100,1,0,0,0,0,0
+CodeExercise,random_state,no 42 in prompt,115,14,100,1,0,0,0,0,0
+Package instruct,rng,included,965,503,347,53,1,0,1,6,54
+Package instruct,rng,unique shape,965,503,347,53,1,0,1,6,54
+Package instruct,rng,no 42 in prompt,965,503,347,53,1,0,1,6,54
+Package instruct,random_state,included,1681,463,973,97,4,5,1,9,129
+Package instruct,random_state,unique shape,1681,463,973,97,4,5,1,9,129
+Package instruct,random_state,no 42 in prompt,1681,463,973,97,4,5,1,9,129

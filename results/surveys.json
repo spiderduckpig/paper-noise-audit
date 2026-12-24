@@ -1,0 +1,118 @@
+{
+  "ads": {
+    "raw": 1003,
+    "no_consent": 57,
+    "screen_out": 329,
+    "qualified": 617,
+    "quality_removed": 54,
+    "retained": 563,
+    "matched_ordered_rows": 563,
+    "unique_item_vectors": 563,
+    "category_counts_first_24": [
+      85,
+      112,
+      169,
+      112,
+      85
+    ],
+    "first_stage": 13512,
+    "second_stage": 6756,
+    "grid_size": 20268,
+    "profile_cells": 4504,
+    "profile_sha256": "e35d82e399b97e9953e42c34512603d009f921c580297a7d33306e5f55d8fbe2",
+    "varying_cells": 24772,
+    "varying_sha256": "5ff4c4e1bf1892e73ed0e80820c437b1b565bf582f69f6b2f859296eebd92446",
+    "constant_screeners": 2815,
+    "full_sha256": "5c798c087d26290bc0a84472416933ef2cbaf95a3f14092b862415f93a324673",
+    "grid_sha256": "db0a6c007599905e6ae9b38d3d96b9ab1e1a2c2ce720a32e99b5a758ab2665e7",
+    "paper": {
+      "2 frequency": [
+        40,
+        40
+      ],
+      "3 standardized alpha": [
+        9,
+        9
+      ],
+      "3 raw alpha": [
+        9,
+        9
+      ],
+      "4 HTMT": [
+        36,
+        36
+      ]
+    }
+  },
+  "buy": {
+    "grid_sha256": "86ff161fdf464783b5c86ab03630c3460921e941b57a39bd286736e37cfe5fe0",
+    "v1_items_sha256": "779d83e908429076f37d6d9549234da97df1421628309515f84a31d2b1d9abcc",
+    "v1_items": 15903,
+    "profiles_sha256": "a99d7e8572d3bdfd7d7e69339b5fc85ee55403095bd44a87a11ff3981e314a13",
+    "v1_full_sha256": "3ec5bdb9b740cff56b59e53759618f8d459d21eb309883c62a957f6c451c02f9",
+    "v2_full_sha256": "f477eefa1788b0bed7df98b09cbb412e8c535c2d4e78b78d233ff94b713c9553",
+    "v1_full": 20026,
+    "v2_full": 22382,
+    "grid_size": 18259,
+    "same_profiles": 589,
+    "distinct_profiles": 541,
+    "same_background_cells": 4123,
+    "added_fields": [
+      "HM1",
+      "HM2",
+      "HM3",
+      "HM4"
+    ],
+    "shared_answer_cells": 15903,
+    "changed_cells": 9980,
+    "changed_positions": 589,
+    "unchanged_question_histograms": 0,
+    "shared_response_vectors": 0,
+    "max_abs_cross_version_corr": 0.11602271138514957,
+    "max_abs_item_mean_change": 0.008488964346349714,
+    "SD_change_under_002": 24,
+    "SD_change_at_least_002": [
+      "SI2",
+      "PSV3",
+      "IB4"
+    ],
+    "paper": {
+      "buy_v1": {
+        "2 frequency": [
+          30,
+          30
+        ],
+        "3 standardized alpha": [
+          0,
+          7
+        ],
+        "3 raw alpha": [
+          0,
+          7
+        ],
+        "4 HTMT": [
+          0,
+          21
+        ]
+      },
+      "buy_v2": {
+        "2 frequency": [
+          30,
+          30
+        ],
+        "3 standardized alpha": [
+          8,
+          8
+        ],
+        "3 raw alpha": [
+          1,
+          8
+        ],
+        "4 HTMT": [
+          28,
+          28
+        ]
+      }
+    }
+  }
+}

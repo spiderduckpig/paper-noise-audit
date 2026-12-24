@@ -1,0 +1,48 @@
+test,block,fitting_rows,columns,strictly_separated,fitting_misses,test_cells,test_correct,mode_correct
+aligned,ads first 24,300,24,24,0,6312,6198,1885
+aligned,ads last 12 observed inputs,300,12,12,0,3156,3106,829
+aligned,ads last 12 predicted inputs,300,12,12,0,3156,3086,829
+aligned,ads last 12 omit first 24,300,12,0,1718,3156,1611,829
+aligned,buy 31 linear,300,31,25,440,8959,8368,4853
+aligned full,ads first 24,563,24,24,0,0,0,0
+aligned full,ads last 12 observed inputs,563,12,12,0,0,0,0
+aligned full,buy 31 linear,589,31,25,899,0,0,0
+shuffled,ads first 24,300,24,0,6052,6312,1073,1885
+shuffled,ads last 12 observed inputs,300,12,0,2936,3156,579,829
+shuffled,buy 31 linear,300,31,0,6994,8959,2189,4853
+wrong 0,ads first 24,300,24,0,6047,6312,1065,1885
+wrong 0,ads last 12 observed inputs,300,12,0,2969,3156,588,829
+wrong 0,buy 31 linear,300,31,0,6814,8959,2330,4853
+wrong 1,ads first 24,300,24,0,6008,6312,1047,1885
+wrong 1,ads last 12 observed inputs,300,12,0,2970,3156,570,829
+wrong 1,buy 31 linear,300,31,0,6868,8959,2334,4853
+wrong 11,ads first 24,300,24,0,6078,6312,1035,1885
+wrong 11,ads last 12 observed inputs,300,12,0,2907,3156,592,829
+wrong 11,buy 31 linear,300,31,0,7000,8959,2238,4853
+wrong 15,ads first 24,300,24,0,6005,6312,1033,1885
+wrong 15,ads last 12 observed inputs,300,12,0,2944,3156,616,829
+wrong 15,buy 31 linear,300,31,0,6912,8959,2368,4853
+wrong 17,ads first 24,300,24,0,6040,6312,1041,1885
+wrong 17,ads last 12 observed inputs,300,12,0,2888,3156,591,829
+wrong 17,buy 31 linear,300,31,0,6944,8959,2320,4853
+wrong 41,ads first 24,300,24,0,5989,6312,1017,1885
+wrong 41,ads last 12 observed inputs,300,12,0,2948,3156,561,829
+wrong 41,buy 31 linear,300,31,0,7039,8959,2211,4853
+wrong 42,ads first 24,300,24,0,6034,6312,1079,1885
+wrong 42,ads last 12 observed inputs,300,12,0,2910,3156,655,829
+wrong 42,buy 31 linear,300,31,0,6902,8959,2340,4853
+wrong 43,ads first 24,300,24,0,5972,6312,1061,1885
+wrong 43,ads last 12 observed inputs,300,12,0,2965,3156,595,829
+wrong 43,buy 31 linear,300,31,0,7087,8959,2103,4853
+wrong 122,ads first 24,300,24,0,6025,6312,1052,1885
+wrong 122,ads last 12 observed inputs,300,12,0,2926,3156,602,829
+wrong 122,buy 31 linear,300,31,0,6919,8959,2291,4853
+wrong 124,ads first 24,300,24,0,5979,6312,1096,1885
+wrong 124,ads last 12 observed inputs,300,12,0,2907,3156,597,829
+wrong 124,buy 31 linear,300,31,0,6827,8959,2315,4853
+wrong 2025,ads first 24,300,24,0,6000,6312,1026,1885
+wrong 2025,ads last 12 observed inputs,300,12,0,3021,3156,525,829
+wrong 2025,buy 31 linear,300,31,0,6909,8959,2262,4853
+wrong 2026,ads first 24,300,24,0,6081,6312,1025,1885
+wrong 2026,ads last 12 observed inputs,300,12,0,2986,3156,591,829
+wrong 2026,buy 31 linear,300,31,0,7010,8959,2255,4853

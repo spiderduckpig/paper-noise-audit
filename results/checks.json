@@ -1,0 +1,45 @@
+{
+  "ib_cells_changed_no_interactions": [
+    78,
+    52,
+    52,
+    49
+  ],
+  "ib_items_1_to_3_exact_additive": 0,
+  "ib_items_1_to_3_exact_with_products": 3,
+  "fixed_replays": {
+    "ads_first": {
+      "r": 0.7538333994893333,
+      "max_wrong_abs_r": 0.02328604725957978,
+      "max_wrong_accuracy": 0.22772350503256364
+    },
+    "ads_last": {
+      "r": 0.7323931716669065,
+      "max_wrong_abs_r": 0.029920644816415546,
+      "max_wrong_accuracy": 0.2750148016577857
+    },
+    "buy": {
+      "r": 0.5828708245134252,
+      "max_wrong_abs_r": 0.020807203227146367,
+      "max_wrong_accuracy": 0.42488635741278274
+    },
+    "ads_shuffled_rows": {
+      "count": 1000,
+      "mean": 0.21434344779948689,
+      "max": 0.2279948687586343
+    },
+    "buy_shuffled_rows": {
+      "count": 1000,
+      "mean": 0.4139294046771455,
+      "max": 0.42735089544881977
+    },
+    "ads_correct_seed_without_skips": 0.44397572528123147,
+    "ads_correct_seed_first_offset_plus_one": 0.42428952042628776,
+    "buy_correct_seed_first_offset_plus_one": 0.4452051043321102
+  },
+  "one_column_condition": {
+    "log10_max_orderings": 28.63894461023126,
+    "log10_unique_assignments": 379.68198524222606,
+    "log10_conditional_upper_bound": -351.0430406319948
+  }
+}

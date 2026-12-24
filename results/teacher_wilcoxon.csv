@@ -1,0 +1,9 @@
+input,group,n_nonzero,W,p,positive_ranks,negative_ranks
+subtract saved scores,experimental,58,159.5,6.984726770327398e-08,1551.5,159.5
+subtract saved scores,control,51,531.5,0.2160743645696659,794.5,531.5
+stored two decimal delta,experimental,58,164.5,8.625291528788824e-08,1546.5,164.5
+stored two decimal delta,control,51,527.5,0.20087724146960606,798.5,527.5
+scored integer totals,experimental,58,162.5,7.744548968877166e-08,1548.5,162.5
+scored integer totals,control,51,526.0,0.19350733538409937,800.0,526.0
+unreversed integer totals,experimental,55,226.5,5.00763044013727e-06,1313.5,226.5
+unreversed integer totals,control,48,560.0,0.7711801173253231,560.0,616.0
