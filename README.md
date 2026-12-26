@@ -8,6 +8,10 @@
 
 [Read the 15-page research brief](Evidence.pdf) · [See the methods and limitations](METHODS.md) · [Run the checks](#quick-verification)
 
+## Explore Paper Recheck
+
+The [interactive study index](docs/) includes three examples, alternative explanations, accessible data tables and links to the underlying calculations. To use it locally, download this repository, extract the files and open [docs/index.html](docs/index.html) in a browser. The site works offline. Following the links to publications, archives and GitHub requires a connection.
+
 We’re testing whether short computer programs using random seeds can reproduce values in public research files, and whether those values agree with published tables and figures. We developed the programs after examining the files. They give possible ways to generate the numbers. They do not identify the original code or establish whether a survey took place.
 
 ## Examples under review

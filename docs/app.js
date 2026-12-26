@@ -1,0 +1,327 @@
+(() => {
+  "use strict";
+  const {name, repository, studies} = deskData;
+  const main = document.querySelector("#main");
+  const status = document.querySelector("#announce");
+  const fields = [...new Set(studies.map(study => study.field))];
+  const external = `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg>`;
+  const arrow = `<svg viewBox="0 0 22 18" width="22" height="18" aria-hidden="true"><path d="M2 9h17m-7-7 7 7-7 7"/></svg>`;
+  const linkIcon = `<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="m8 12 4-4m-1.6 6.6-2 2a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 4.3-.55m-1.1-2.65 2-2a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-4.3.55"/></svg>`;
+  let lastStudy;
+  let lastIndex = "#studies";
+  const copyTimeout = new WeakMap();
+  const source = path => repository + "/blob/main/" + path;
+  const fileLink = (label, path) => `<a href="${source(path)}">${label} ${external}</a>`;
+  const studyURL = study => "#study/" + study.id;
+  const studyCount = count => count + (count === 1 ? " study" : " studies");
+
+  document.querySelectorAll("[data-brand]").forEach(element => element.textContent = name);
+  document.querySelector("#skip").addEventListener("click", event => {
+    event.preventDefault();
+    main.focus();
+    main.scrollIntoView();
+  });
+
+  function card(study) {
+    return `<article class="card ${study.figure.kind}">
+      <div class="card-meta">${study.field} <span>·</span> ${study.year}</div>
+      <h3><a href="${studyURL(study)}">${study.title}</a></h3>
+      <figure class="preview">
+        <figcaption>${study.figure.title}</figcaption>
+        ${charts.plot(study.figure)}
+      </figure>
+      <p>${study.summary}</p>
+      <div class="card-action" aria-hidden="true">Explore study ${arrow}</div>
+    </article>`;
+  }
+
+  function index(params) {
+    main.innerHTML = `<section class="hero" aria-labelledby="intro">
+      <h1 id="intro">Can we reproduce <em>the numbers?</em></h1>
+      <div class="lead">
+        <p>We test whether short programs can recreate values in public research files. Then we compare those values with what the papers report.</p>
+        <a class="action" href="#methods">How the checks work ${arrow}</a>
+      </div>
+    </section>
+    <section aria-labelledby="index-title">
+      <div class="toolbar">
+        <h2 id="index-title">Study index <span id="count"></span></h2>
+        <search>
+          <label class="search-box">
+            <span class="sr">Search studies by topic, title or DOI</span>
+            <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <circle cx="8.5" cy="8.5" r="6.2"/><path d="m13 13 5 5"/>
+            </svg>
+            <input type="search" placeholder="Search by topic, title or DOI" autocomplete="off" name="q" maxlength="180">
+          </label>
+          <label class="filter">
+            <span class="sr">Filter by field</span>
+            <select name="field">
+              <option value="">All fields</option>
+              ${fields.map(field => `<option>${field}</option>`).join("")}
+            </select>
+          </label>
+        </search>
+      </div>
+      <div id="study-list" class="cards"></div>
+      <div id="empty" hidden>
+        <h3>No matching studies</h3>
+        <p>Try another search term or include all fields.</p>
+        <button type="button" class="button" id="reset">Clear search and filters</button>
+      </div>
+    </section>
+    <aside class="reading">
+      <h2>Reading the results</h2>
+      <p>We developed these programs after examining the public files. An exact match shows one way to produce the numbers. It cannot tell us who prepared a file, why, or how the original research was conducted.</p>
+      <p>We selected these examples during exploration. The two consumer papers share a coauthor. This collection cannot tell us how common these patterns are.</p>
+    </aside>`;
+
+    const input = main.querySelector("input");
+    const select = main.querySelector("select");
+    const count = document.querySelector("#count");
+    const cards = document.querySelector("#study-list");
+    const empty = document.querySelector("#empty");
+    input.value = (params.get("q") || "").slice(0, input.maxLength);
+    select.value = fields.includes(params.get("field")) ? params.get("field") : "";
+    const records = studies.map(study => ({
+      study,
+      text: [study.title, study.field, study.year, study.journal, study.paper, study.doi,
+        study.keywords, study.article, study.deposits.flat().join(" "), study.summary,
+        study.observed, study.replay, study.comparison].join(" ").toLowerCase()
+    }));
+
+    function filter(sync = true) {
+      const terms = input.value.trim().toLowerCase().replace(/^https?:\/\/doi\.org\//, "").split(/\s+/);
+      const results = records.filter(({study, text}) =>
+        (!select.value || study.field === select.value) && terms.every(term => text.includes(term)));
+      count.textContent = results.length === studies.length ? results.length : results.length + " / " + studies.length;
+      cards.innerHTML = results.map(record => card(record.study)).join("");
+      empty.hidden = results.length > 0;
+      const query = new URLSearchParams();
+      if (input.value.trim()) query.set("q", input.value);
+      if (select.value) query.set("field", select.value);
+      lastIndex = "#studies" + (query.size ? "?" + query : "");
+      if (sync) {
+        status.textContent = studyCount(results.length) + " found";
+        history.replaceState(null, "", lastIndex);
+      }
+    }
+
+    input.addEventListener("input", () => filter());
+    select.addEventListener("change", () => filter());
+    document.querySelector("#reset").addEventListener("click", () => {
+      input.value = "";
+      select.value = "";
+      filter();
+      input.focus();
+    });
+    filter(false);
+  }
+
+  function backRow() {
+    return `<div class="back-row">
+      <a href="${lastIndex}" class="back">${arrow} Study index</a>
+      <button type="button" data-copy="url">${linkIcon} <span>Copy link</span></button>
+    </div>`;
+  }
+
+  function commands(scripts) {
+    return `<div class="commands">
+      <pre><code>${scripts.map(script => "uv run --locked " + script).join("\n")}</code></pre>
+      <button type="button" data-copy="code"><span>Copy</span><span class="sr"> commands</span></button>
+    </div>`;
+  }
+
+  function detail(study, params) {
+    const figure = study.figure;
+    main.innerHTML = `<article class="detail ${figure.kind}">
+      ${backRow()}
+      <div class="headline">
+        <div class="card-meta">${study.field} <span>·</span> ${study.year}</div>
+        <h1>${study.title}</h1>
+        <p>${study.question}</p>
+      </div>
+      <div class="columns">
+        <div class="evidence">
+          ${charts.explorer(figure)}
+          <div class="figure-source">${fileLink("View figure data (CSV)", figure.file)}</div>
+          <section class="paper">
+            <h2>Original study</h2>
+            <a href="${study.article}" class="paper-title">${study.paper} ${external}</a>
+            <p>${study.journal} · ${study.year}</p>
+            <a class="doi" href="https://doi.org/${study.doi}">${study.doi}</a>
+            <div class="links">
+              ${study.deposits.map(([label, id]) =>
+                `<a href="https://data.mendeley.com/datasets/${id}">${label} ${external}</a>`).join("")}
+            </div>
+          </section>
+        </div>
+        <div class="review prose">
+          <h2>What the files show</h2>
+          <p>${study.observed}</p>
+          <h2>What we could reproduce</h2>
+          <p>${study.replay}</p>
+          <h2>Comparison with the paper</h2>
+          <p>${study.comparison}</p>
+          <h2>${study.test}</h2>
+          <p>${study.control}</p>
+          <div class="alternative">
+            <h2>Alternative explanations</h2>
+            <p>${study.alternative}</p>
+            <h2>What would help resolve this?</h2>
+            <p>${study.next}</p>
+          </div>
+          <p class="note">We fitted these programs after inspecting the files. A match cannot establish the original workflow or anyone’s intent. <a href="#methods">Read the limitations</a>.</p>
+        </div>
+      </div>
+      <div class="columns reproduction">
+        <section>
+          <h2>Evidence files</h2>
+          <div class="links">
+            ${study.evidence.map(pair => fileLink(...pair)).join("")}
+            ${study.programs.map(file => fileLink(file, file)).join("")}
+          </div>
+        </section>
+        <section class="prose">
+          <h2>Reproduce this check</h2>
+          <p>In a local copy of the <a href="${repository}">repository</a>, use uv to run these programs without downloading the workbooks. They print aggregate counts and fingerprints of the generated values.</p>
+          ${commands(study.programs)}
+          <p>To compare against the public source files, follow the <a href="${repository}#quick-verification">verification steps</a>. The complete analysis includes separate checks of the paper.</p>
+          <div class="more">
+            ${fileLink("Detailed methods", "METHODS.md#" + study.methods)}
+            <a href="${repository}#full-replication">Full reproduction ${external}</a>
+          </div>
+        </section>
+      </div>
+      <div class="next">
+        <a href="#corrections">Suggest a correction</a>
+        <a href="${lastIndex}" class="action">Browse studies ${arrow}</a>
+      </div>
+    </article>`;
+    charts.bind(figure, params.get("view"), selection => {
+      const query = new URLSearchParams({view: selection});
+      history.replaceState(null, "", studyURL(study) + "?" + query);
+    });
+  }
+
+  function methods() {
+    main.innerHTML = `${backRow()}
+      <div class="headline">
+        <h1>How the checks work</h1>
+        <p>We ask what a short program can reproduce, which published numbers agree, and what remains unknown.</p>
+      </div>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Reconstruct the file</h2>
+          <p>A seed sets the starting point for a sequence of computer-generated numbers. With the same generator and steps, a program can repeat that sequence. We look for sequences that fit patterns in a public file and build a program to reproduce the values in their recorded order.</p>
+          <p>The inputs matter. The buying checks use observed counts for each answer category. The teacher log check uses the weeks and counts of repeat sessions. The advertising program reproduces the cleaned file without using category totals.</p>
+          <h2>Check the paper separately</h2>
+          <p>We compare reconstructed values with specific tables and figures. For the consumer surveys, we recalculate standardized alpha, a measure of consistency among questions, and ratios comparing different scales. We count matches to the precision the authors printed.</p>
+          <p>For the teacher study we compare correlations, positions in charts and weekly totals. Agreement connects a public file to the reported numbers. A public reconstruction designed to preserve the results could also agree.</p>
+          <h2>Test other explanations</h2>
+          <p>We try different seeds, shift where a sequence starts, and shuffle whole rows to preserve relationships between questions. These checks help identify which steps matter. They do not give a probability that any particular explanation is true.</p>
+          <div class="alternative">
+            <h2>Limits of this review</h2>
+            <p>We chose files and fitted programs after inspecting the data. Our search favored small, accessible tables. The two consumer studies share a coauthor. These examples cannot establish how frequently such patterns occur.</p>
+            <p>Other programs could give the same values. Privacy protection, demonstration files and version differences are possible explanations. No calculation here establishes who prepared a release, whether a survey took place or anyone’s intent.</p>
+          </div>
+        </section>
+        <aside class="reference">
+          <h2>Run the checks</h2>
+          <p>With <a href="https://docs.astral.sh/uv/">uv</a> installed, open a local copy of the <a href="${repository}">repository</a> and run the verifier.</p>
+          ${commands(["verify.py"])}
+          <p>It retrieves seven public files if needed, verifies their fingerprints and compares the programs with the workbooks. It also checks the consumer papers’ tables. Keep the local data cache private.</p>
+          <p>After download, reuse those files offline.</p>
+          ${commands(["verify.py --offline"])}
+          <div class="links">
+            <a href="${repository}#full-replication">Full reproduction ${external}</a>
+            ${fileLink("Research brief (PDF)", "Evidence.pdf")}
+            ${fileLink("Methods and limitations", "METHODS.md")}
+            ${fileLink("Source manifest", "sources.json")}
+            <a href="${repository}#evidence-tables">Evidence tables ${external}</a>
+          </div>
+        </aside>
+      </div>`;
+  }
+
+  function corrections() {
+    main.innerHTML = `${backRow()}
+      <div class="headline">
+        <h1>Corrections</h1>
+        <p>We welcome corrections and alternative explanations supported by public sources or reproducible calculations.</p>
+      </div>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Make the correction easy to check</h2>
+          <ol>
+            <li>Identify the study and the exact statement, figure or calculation you are addressing.</li>
+            <li>Link to a public source. Include the release version, table or page where possible.</li>
+            <li>Explain the proposed change and how someone else can verify it. Use aggregate results for numerical examples.</li>
+          </ol>
+          <h2>Protect privacy</h2>
+          <p>GitHub issues are public. Use public sources only. Leave out personal details, participant information, row-level data, private correspondence and unpublished files. Please keep the discussion focused on the evidence.</p>
+        </section>
+        <aside class="reference">
+          <h2>Send a correction</h2>
+          <p>Review the existing issues first. If the point is new, you can open a public issue on GitHub. A GitHub account is required to post.</p>
+          <a href="${repository}/issues" class="button">View GitHub issues ${external}</a>
+          <div class="links">
+            <a href="${repository}/issues/new">Open a new issue ${external}</a>
+            <a href="${repository}/commits/main/">Repository history ${external}</a>
+          </div>
+        </aside>
+      </div>`;
+  }
+
+  async function copy(button) {
+    const label = button.querySelector("span");
+    const previous = button.dataset.copy === "url" ? "Copy link" : "Copy";
+    const value = button.dataset.copy === "url" ? location.href : button.parentElement.querySelector("code").textContent;
+    try {
+      await navigator.clipboard.writeText(value);
+      label.textContent = "Copied";
+      status.textContent = button.dataset.copy === "url" ? "Link copied." : "Commands copied.";
+      clearTimeout(copyTimeout.get(button));
+      copyTimeout.set(button, setTimeout(() => {label.textContent = previous;}, 2000));
+    } catch {
+      window.prompt("Copy this text", value);
+    }
+  }
+
+  function render(first = false) {
+    const [path, query] = location.hash.slice(1).split("?");
+    const study = studies.find(record => studyURL(record) === "#" + path);
+    const isIndex = !path || path === "studies";
+    const previous = lastStudy;
+    lastStudy = study;
+    status.textContent = "";
+    if (isIndex) index(new URLSearchParams(query));
+    else if (study) detail(study, new URLSearchParams(query));
+    else if (path === "methods") methods();
+    else if (path === "corrections") corrections();
+    else main.innerHTML = `<div class="headline"><h1>Page unavailable</h1><p><a href="#studies">Browse all studies</a></p></div>`;
+
+    document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
+    document.querySelectorAll(".top nav a").forEach(link => {
+      if (link.hash === (study || isIndex ? "#studies" : "#" + path)) link.setAttribute("aria-current", study ? "true" : "page");
+      else link.removeAttribute("aria-current");
+    });
+    if (first) return;
+    const returning = isIndex && previous && main.querySelector(`a[href="${studyURL(previous)}"]`);
+    if (returning) {
+      returning.focus({preventScroll: true});
+      returning.closest("article").scrollIntoView({block: "nearest"});
+    } else {
+      window.scrollTo(0, 0);
+      main.focus({preventScroll: true});
+    }
+  }
+
+  main.addEventListener("click", event => {
+    const button = event.target.closest("[data-copy]");
+    if (button) copy(button);
+  });
+  history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", () => render());
+  render(true);
+})();

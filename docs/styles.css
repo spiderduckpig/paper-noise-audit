@@ -1,0 +1,318 @@
+:root {
+  --ink: #162e29;
+  --muted: #50635c;
+  --green: #075e4d;
+  --rule: #d5dbd3;
+  --paper: #faf9f4;
+  --white: #fffefa;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --gutter: clamp(20px, 5vw, 72px);
+  color: var(--ink);
+  background: var(--paper);
+  font: 100%/1.55 var(--sans);
+  scroll-padding-top: 86px;
+  text-rendering: optimizeLegibility;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, figure, dl, dd, pre {margin: 0}
+h1, h2, h3 {font: 400 2rem/1.15 var(--serif); letter-spacing: -.035em; text-wrap: balance}
+h1 {font-size: clamp(3rem, 5.5vw, 4.85rem); line-height: 1.02; letter-spacing: -.055em}
+h2 {font-size: clamp(1.65rem, 2.4vw, 2rem)}
+h3 {font-size: clamp(1.65rem, 2.5vw, 2rem)}
+a, button, select, input {color: inherit; font: inherit}
+a {color: var(--green); text-underline-offset: .22em; text-decoration-thickness: 1px}
+a:hover {text-decoration-thickness: 2px}
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 3px solid #2059ac; outline-offset: 4px; border-radius: 3px
+}
+button, select {cursor: pointer}
+button {border: 0; padding: 0; color: var(--green); background: transparent}
+button:hover {text-decoration: underline; text-underline-offset: .25em}
+select, .search-box {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px;
+  border: 1px solid #bac7be; border-radius: 8px; background: var(--white); font-size: .94rem
+}
+select {appearance: none; padding-right: 40px; max-width: 100%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none' stroke='%23224039' stroke-width='1.5'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 13px center}
+input {border: 0; min-width: 0; width: 100%; padding: 0; background: transparent; line-height: 1.3}
+input::placeholder {color: #53655f; opacity: 1}
+svg:not(.chart) {fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linejoin: round; stroke-linecap: round; flex-shrink: 0; vertical-align: middle}
+.sr, .skip:not(:focus) {position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0}
+.skip:focus {position: fixed; top: 8px; left: 10px; z-index: 20; padding: 12px; background: var(--white)}
+.wrap {width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto}
+main:focus {outline: none}
+main {min-height: 65vh; padding-bottom: 72px}
+.top, .foot, .toolbar, .back-row, .next, .links a, .chart-controls, .card-action {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px
+}
+.top {min-height: 82px}
+.brand, nav, nav a, .action, .back, .back-row button, .button, .more a, .figure-source a {
+  display: inline-flex; align-items: center; gap: 9px; text-decoration: none; font-weight: 600
+}
+.brand {color: var(--ink); font: 700 1.7rem/1 var(--serif); letter-spacing: -.055em; gap: 12px}
+nav {gap: clamp(20px, 3.4vw, 44px); font-size: .96rem}
+nav a {min-height: 44px; color: var(--ink); gap: 5px}
+nav a:hover, nav [aria-current], .action:hover, .back:hover, .links a:hover, .figure-source a:hover, .more a:hover {
+  color: var(--green); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px
+}
+nav [aria-current] {text-decoration-thickness: 2px}
+.repo {border-left: 1px solid #b4bfb6; min-height: 22px; padding-left: clamp(18px, 3.4vw, 44px)}
+.notice {background: #e0eee3; border-block: 1px solid #c5dbce; color: #184838; position: sticky; top: 0; z-index: 10}
+.notice .wrap {display: flex; align-items: flex-start; gap: 10px; padding-block: 13px; font-size: .92rem; line-height: 1.48}
+.notice svg {margin-top: 1px}
+.notice strong {font-weight: 650}
+.foot {border-top: 1px solid var(--rule); padding-block: 35px 48px}
+.foot .brand {font-size: 1.28rem; gap: 9px}
+.foot p {font-size: .9rem; color: var(--muted); margin-top: 5px}
+.foot nav {gap: 26px; font-size: .9rem}
+.foot nav a {color: var(--green)}
+.hero {display: grid; grid-template-columns: 1.13fr 1fr; gap: clamp(30px, 5vw, 92px); align-items: center; padding: clamp(36px, 4.6vw, 66px) 0 clamp(38px, 4.9vw, 70px)}
+.hero em {display: block; color: var(--green); font-weight: 400}
+.lead {max-width: 33rem; padding-top: 7px}
+.lead p {color: #354d46; font-size: clamp(1.08rem, 1.55vw, 1.32rem); line-height: 1.52; letter-spacing: -.015em; text-wrap: pretty}
+.action {gap: 12px}
+.lead .action {margin-top: 16px}
+.toolbar {border-top: 1px solid #94a69b; padding: 21px 0 22px}
+.toolbar h2 {display: flex; align-items: center; gap: 12px}
+#count {color: var(--muted); font: 500 .98rem var(--mono); letter-spacing: 0; border: 1px solid var(--rule); background: #f0f1e9; padding: 4px 8px; border-radius: 5px}
+search {display: flex; gap: 10px}
+.search-box {width: clamp(282px, 24vw, 330px); color: var(--muted)}
+.search-box:focus-within {outline: 3px solid #2059ac; outline-offset: 2px}
+.search-box input {outline: none; color: var(--ink)}
+.filter select {width: 100%}
+.cards {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.65vw, 22px)}
+.card {
+  display: flex; flex-direction: column; position: relative; min-width: 0;
+  background: var(--white); border: 1px solid #d3d9d1; border-radius: 13px;
+  padding: clamp(17px, 1.9vw, 25px); transition: border-color .15s, box-shadow .15s
+}
+.card-meta {color: var(--tone); font: 600 .77rem/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase}
+.card-meta span {margin: 0 4px}
+.card h3 {margin: 9px 0 21px; font-size: clamp(1.5rem, 2.45vw, 2rem); letter-spacing: -.045em}
+.card a {color: var(--ink); text-decoration: none}
+.card a::after {content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 13px}
+.card a:focus-visible {outline: none}
+.card a:focus-visible::after {outline: 3px solid #2059ac; outline-offset: 3px}
+.card:hover {border-color: var(--tone); box-shadow: 0 6px 22px #132e2810}
+.card:hover .card-action {text-decoration: underline; text-underline-offset: 4px}
+.card p {margin: 18px 0 20px; color: #344a44; line-height: 1.55; text-wrap: pretty}
+.card-action {margin-top: auto; color: var(--green); font-weight: 600; font-size: .97rem}
+.card-action svg, .action svg {transition: transform .16s}
+.card:hover .card-action svg, .action:hover svg {transform: translateX(3px)}
+#empty {padding: 52px 18px; text-align: center; border: 1px dashed #a9b8ae; border-radius: 12px}
+#empty p {margin: 10px 0 20px}
+.button {background: var(--green); color: white; padding: 12px 18px; border-radius: 7px}
+.button:hover {background: #043e33; text-decoration: none}
+.reading {border-top: 1px solid var(--rule); padding-top: 29px; margin-top: 52px; display: grid; grid-template-columns: .8fr 1.3fr 1.2fr; gap: 40px}
+.reading h2 {font-size: 1.62rem}
+.reading p {color: var(--muted); font-size: .97rem; line-height: 1.65}
+.exclusions {--tint: #e4f1e9; --tone: #0c604e; --series: #1b7965}
+.changes {--tint: #e9eefb; --tone: #344d88; --series: #506bb3}
+.weeks {--tint: #faeddd; --tone: #8a4726; --series: #b2582b}
+.preview, .explorer {background: var(--tint); color: var(--tone); border-radius: 8px; padding: 15px 16px 14px}
+.preview figcaption {font-size: .875rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 10px}
+.chart {display: block; width: 100%; overflow: visible; fill: var(--tone); font: 500 12.5px var(--sans); font-variant-numeric: tabular-nums}
+.gridline {stroke: var(--tone); stroke-opacity: .2; stroke-width: 1; stroke-dasharray: 3 3}
+.series circle, .series rect {fill: var(--series)}
+.point {stroke: var(--tint); stroke-width: 1.25}
+.trend {stroke: var(--series); fill: none; stroke-width: 2.2; stroke-linejoin: round}
+.series .hit {fill: transparent; cursor: pointer}
+.interactive .series:not(.selected) :is(circle, rect:not(.hit)) {opacity: .88}
+.interactive .selected .hit, .series:hover .hit {fill: var(--tone); fill-opacity: .12}
+.interactive .selected :is(circle, rect:not(.hit)) {fill: var(--tone)}
+.interactive .selected text {font-weight: 700}
+.back-row {padding-top: 25px; font-size: .95rem}
+.back, .back-row button {min-height: 42px}
+.back svg {transform: rotate(180deg); width: 19px}
+.headline {padding-block: 30px 40px; border-bottom: 1px solid #b4c0b6}
+.headline .card-meta {margin-bottom: 13px; font-size: .86rem}
+.headline h1 {font-size: clamp(2.8rem, 5.5vw, 4.6rem)}
+.headline p {font-size: clamp(1.15rem, 2vw, 1.45rem); max-width: 760px; color: var(--muted); letter-spacing: -.02em; margin-top: 16px; text-wrap: pretty}
+.columns {display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(350px, 1fr); gap: clamp(40px, 7vw, 112px); margin-top: 44px; align-items: start}
+.evidence, .reproduction section:first-child {grid-column: 2; grid-row: 1}
+.prose, .reference, .paper {font-size: 1.09rem; line-height: 1.72; color: #30443f; text-wrap: pretty}
+.prose h2, .reference h2, .paper h2, .reproduction h2 {margin-bottom: 11px; color: var(--ink); font-size: 1.8rem}
+.prose h2:not(:first-child) {margin-top: 32px}
+.prose p + p, .reference p + p {margin-top: 16px}
+.prose ol {padding-left: 1.5em}
+.prose li {margin-bottom: 12px; padding-left: .5em}
+.prose li::marker {color: var(--green); font-weight: 600}
+.alternative {border-left: 3px solid #6b9883; padding-left: 23px; margin-block: 34px}
+.prose .note {font-size: 1rem; color: var(--muted)}
+.explorer {padding: clamp(16px, 2vw, 28px)}
+.explorer figcaption {font-size: 1.15rem; font-weight: 650; letter-spacing: -.02em; margin-bottom: 16px}
+.chart-controls {gap: 4px; margin-block: 21px 16px}
+.chart-controls label {margin-right: auto; font-size: .92rem; font-weight: 600}
+.chart-controls button {width: 38px; min-height: 42px; font-size: 1.3rem; color: inherit}
+.chart-controls button:hover {background: #ffffff80; text-decoration: none; border-radius: 5px}
+.chart-controls select {font-size: .95rem; min-height: 40px; padding-left: 11px; border-color: #12211955; border-radius: 6px}
+.readout {display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 8px; padding: 14px 0; border-block: 1px solid #102a1e33; text-align: center}
+.readout dt {font-size: .8rem; font-weight: 600}
+.readout dd {font: 500 clamp(1rem, 1.6vw, 1.25rem) var(--mono); margin-top: 4px}
+.explorer p {font-size: .925rem; margin-top: 15px}
+.explorer summary {font-size: .9rem; font-weight: 600; cursor: pointer; padding: 10px 0 4px}
+.explorer summary:hover {text-decoration: underline; text-underline-offset: 3px}
+.explorer table {border-collapse: collapse; width: 100%; margin-top: 8px; font-size: .8rem; font-variant-numeric: tabular-nums; text-align: right}
+.explorer :is(td, th) {padding: 5px 2px; border-bottom: 1px solid #12211930}
+.explorer th {font-weight: 600; line-height: 1.25}
+.explorer th:first-child {text-align: left}
+.figure-source {margin: 9px 0 28px; text-align: right; font-size: .9rem}
+.paper, .reference {font-size: 1rem; line-height: 1.6}
+.paper {border-top: 1px solid var(--rule); padding-top: 24px}
+.paper h2, .reference h2, .reproduction section:first-child h2 {font-size: 1.55rem}
+.paper-title {font: 400 1.25rem/1.4 var(--serif); letter-spacing: -.015em}
+.paper p {margin: 10px 0 4px; color: var(--muted); font-size: .93rem}
+.doi {font: .91rem var(--mono); overflow-wrap: anywhere}
+.links {margin-top: 16px; border-top: 1px solid var(--rule)}
+.links a {padding-block: 11px; border-bottom: 1px solid var(--rule); font-size: .96rem; text-decoration: none; font-weight: 550; overflow-wrap: anywhere}
+.reproduction {margin-top: 40px; padding-top: 38px; border-top: 1px solid #b4c0b6}
+.commands {background: #e8eeea; border-radius: 7px; padding: 16px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-block: 18px}
+pre {font: .92rem/1.65 var(--mono); color: #18392d; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; text-wrap: wrap}
+code {font-family: inherit}
+.commands button {font-size: .9rem; font-weight: 600; text-decoration: underline; text-underline-offset: 3px}
+.next {margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--rule)}
+.more {margin-top: 20px; display: flex; gap: 12px 30px; flex-wrap: wrap; font-size: 1rem}
+.reference {background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: clamp(17px, 2.3vw, 32px)}
+.reference .button {margin: 22px 0 8px}
+@media (max-width: 1050px) {
+  :root {--gutter: 4vw; scroll-padding-top: 100px}
+  .card-meta {font-size: .72rem}
+  .preview {padding: 12px}
+  .preview figcaption {font-size: .8rem}
+  .card p {font-size: .96rem}
+  .reading {gap: 24px}
+  .columns {gap: 38px}
+  .chart-controls {flex-wrap: wrap}
+  .chart-controls label {width: 100%}
+  .chart-controls select {flex: 1}
+  .foot nav {gap: 16px}
+}
+@media (max-width: 900px) {
+  .cards {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px}
+  .card {padding: 22px}
+  .card h3 {font-size: 1.8rem}
+  .preview {padding: 15px}
+  .preview figcaption {font-size: .88rem}
+  .hero {gap: 32px; grid-template-columns: 1.03fr 1fr}
+  .hero h1 {font-size: 5.6vw}
+  .lead p {font-size: 1.025rem}
+  .reading {grid-template-columns: 1fr 1fr}
+  .reading h2 {grid-column: 1/-1}
+  .foot {align-items: flex-start; flex-direction: column}
+  .foot nav {flex-wrap: wrap; gap: 0 25px}
+  .columns {gap: 28px; grid-template-columns: minmax(0, 1.3fr) minmax(310px, 1fr)}
+  .prose {font-size: 1.03rem}
+  .prose h2 {font-size: 1.6rem}
+  .reference .commands, .reproduction .commands {flex-direction: column}
+}
+@media (max-width: 780px) {
+  :root {--gutter: clamp(18px, 5vw, 36px); scroll-padding-top: 118px}
+  .top {min-height: 72px}
+  .brand {font-size: 1.45rem; gap: 8px}
+  .brand img {width: 33px; height: 33px}
+  nav {gap: 17px; font-size: .9rem}
+  .repo {padding-left: 15px}
+  .notice .wrap {font-size: .865rem; padding-block: 11px}
+  .toolbar {align-items: flex-start; flex-direction: column; gap: 13px}
+  search {width: 100%}
+  .search-box {flex: 1; width: 0}
+  .columns {display: flex; flex-direction: column; margin-top: 28px; gap: 32px}
+  .columns > * {width: 100%; min-width: 0}
+  .evidence {display: contents}
+  .explorer {order: -2; padding: clamp(17px, 5vw, 30px)}
+  .figure-source {order: -1; margin: -20px 0 0}
+  .paper {order: 1}
+  .chart-controls label {width: auto}
+  .chart-controls select {flex: none}
+  .reproduction {margin-top: 0}
+  .reproduction section:first-child {order: 1}
+  .reference .commands, .reproduction .commands {flex-direction: row}
+  .headline {padding-block: 22px 28px}
+  .headline p {font-size: 1.12rem}
+  .card {padding: 16px}
+  .card h3 {font-size: 1.6rem}
+  .preview {padding: 12px}
+  .preview figcaption {font-size: .82rem}
+  .cards {gap: 14px}
+  .card-meta {font-size: .7rem}
+}
+@media (max-width: 680px) {
+  .top {padding-top: 14px; gap: 5px; align-items: flex-start; flex-direction: column}
+  .top nav {justify-content: space-between; width: 100%; gap: 12px}
+  .repo {padding-left: 0; border-left: 0; min-height: 44px}
+  .notice .wrap {gap: 8px; line-height: 1.43; font-size: .84rem}
+  .notice svg {width: 17px; height: 17px}
+  .hero {grid-template-columns: 1fr; gap: 18px; padding-block: 32px}
+  .hero h1 {font-size: clamp(2.4rem, 10.5vw, 3.55rem)}
+  .lead {padding: 0}
+  .lead .action {margin-top: 11px; font-size: .955rem}
+  .lead p {font-size: 1.05rem}
+  .cards {grid-template-columns: 1fr; gap: 20px}
+  .card {padding: clamp(18px, 5.3vw, 30px)}
+  .card h3 {font-size: 1.88rem; margin: 7px 0 15px}
+  .card-meta {font-size: .76rem}
+  .card p {font-size: 1rem; margin-block: 15px}
+  .preview {padding: 16px}
+  .preview figcaption {font-size: .91rem}
+  .chart {max-width: 420px; margin-inline: auto}
+  .reading {margin-top: 34px; padding-top: 22px; grid-template-columns: 1fr; gap: 15px}
+  main {padding-bottom: 40px}
+  .foot {padding: 26px 0 35px}
+  .foot nav {flex-direction: column; align-items: flex-start}
+  .foot nav a {min-height: 40px}
+  .back-row {padding-top: 12px}
+  .headline {padding-top: 18px}
+  .headline h1 {font-size: clamp(2.25rem, 8.6vw, 3.2rem)}
+  .headline p {margin-top: 12px}
+  .prose h2:not(:first-child) {margin-top: 26px}
+  .alternative {padding-left: 18px}
+}
+@media (max-width: 515px) {
+  :root {scroll-padding-top: 140px}
+  .toolbar {padding-block: 18px}
+  search {display: grid; grid-template-columns: 1fr}
+  .search-box {width: 100%}
+  .search-box, select {font-size: 1rem}
+  .chart-controls {flex-wrap: wrap}
+  .chart-controls label {width: 100%}
+  .chart-controls select {flex: 1; font-size: 1rem}
+  .chart-controls button {min-height: 44px; width: 44px}
+  .next {flex-wrap: wrap}
+  .reference .commands, .reproduction .commands {flex-direction: column; gap: 6px}
+  pre {font-size: .86rem}
+}
+@media (max-width: 365px) {
+  .explorer table {font-size: .72rem}
+  .top nav {gap: 7px; font-size: .83rem}
+  .top nav svg {width: 13px}
+  .notice .wrap {font-size: .8rem}
+  .card h3 {font-size: 1.63rem}
+  .card-meta {font-size: .7rem}
+  .card {padding: 15px}
+  .preview {padding: 12px}
+  .preview figcaption {font-size: .83rem}
+  .chart-controls {gap: 3px}
+  .readout dt {font-size: .76rem}
+  .readout dd {font-size: .9rem}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important}
+}
+@media print {
+  :root {color: #000; background: white; font-size: 11pt}
+  .wrap {width: 100%}
+  .top {min-height: 0; margin-bottom: 12px}
+  nav, search, button, .back-row, .next, footer, .card-action, .lead a, .chart-controls {display: none !important}
+  .notice {position: static; border-color: currentColor; background: none}
+  .columns, .cards, .hero, .reading {display: block}
+  .hero {padding: 22px 0}
+  .hero h1, .headline h1 {font-size: 30pt}
+  .hero em {display: inline}
+  .card, .paper, .reference, .review, .reproduction {margin-block: 20px}
+  .chart {max-width: 300px}
+  .card, .explorer, .paper, .commands {break-inside: avoid}
+  h1, h2, h3 {break-after: avoid}
+  .alternative {padding-left: 14px}
+  .figure-source {margin: 8px 0}
+}
