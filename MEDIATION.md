@@ -63,7 +63,7 @@ $$
 
 Hence $s_a s_b/s_c=1/\sqrt{\nu+B^2}$. Adding the mediator also changes the residual variation of X by a factor of $(\nu+1)/(\nu+1+A^2)$, since the partial squared correlation of X and M is $A^2/(\nu+1+A^2)$. This gives $s_d/s_c=\sqrt{(\nu+1+A^2)/(\nu+B^2)}$. Substitution into the slope decomposition yields both equations.
 
-These are consequences of established partitioned-regression algebra. For the related omitted-variable identities see [Cinelli and Hazlett, equations 12 and 13](https://carloscinelli.com/files/Cinelli%20and%20Hazlett%20-%20Making%20Sense%20of%20Sensitivity.pdf#page=11). The purpose here is to audit rounded summaries.
+These are consequences of established partitioned-regression algebra. For the related omitted-variable identities see [Cinelli and Hazlett, equations 12 and 13](https://carloscinelli.com/files/Cinelli%20and%20Hazlett%20-%20Making%20Sense%20of%20Sensitivity.pdf#page=11). A mediation-specific antecedent is [Jiang and colleagues, Lemma 2](https://www3.stat.sinica.edu.tw/statistica/oldpdf/A31n414.pdf#page=8). Their geometric expressions for the four tests give the same relationships after restoring the signs. The purpose here is to audit rounded summaries and find every compatible integer df in a specified range.
 
 ## Rounding and identification
 
