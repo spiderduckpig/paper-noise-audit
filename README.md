@@ -109,6 +109,8 @@ No finite tool covers arbitrary shuffling, user-defined generators, unknown seed
 
 ## Checking a reported first component
 
+Open [the study index](docs/index.html) locally and choose **Methods → Explore component bounds and rotation**. Change the rounding allowance or rotate the axes to see why two summaries of the same answers can look different.
+
 [Can the first component explain so little?](COMPONENTS.md) A scale correlation table, raw reliability coefficients and item counts can bound the leading unrotated component even when the questionnaire responses are unavailable. The [synthetic example](component_example.json) demonstrates how rounding, extraction and rotation affect interpretation. Run it with `uv run --locked component_bound.py component_example.json`.
 
 ## Evidence tables

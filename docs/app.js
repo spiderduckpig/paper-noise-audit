@@ -118,16 +118,20 @@
     filter(false);
   }
 
-  function backRow() {
+  function backRow(href = lastIndex, label = "Study index") {
     return `<div class="back-row">
-      <a href="${lastIndex}" class="back">${arrow} Study index</a>
+      <a href="${href}" class="back">${arrow} ${label}</a>
       <button type="button" data-copy="url">${linkIcon} <span>Copy link</span></button>
     </div>`;
   }
 
+  function commandText(scripts) {
+    return scripts.map(script => "uv run --locked " + script).join("\n");
+  }
+
   function commands(scripts) {
     return `<div class="commands">
-      <pre><code>${scripts.map(script => "uv run --locked " + script).join("\n")}</code></pre>
+      <pre><code>${commandText(scripts)}</code></pre>
       <button type="button" data-copy="code"><span>Copy</span><span class="sr"> commands</span></button>
     </div>`;
   }
@@ -221,6 +225,9 @@
           <h2>Can two tables come from the same rows?</h2>
           <p>Different drafts can use different copies of a file. With just four invented rows, you can test every possible mixture of two versions and see which printed numbers agree.</p>
           <p><a class="action" href="#pairing">Try the four-row example ${arrow}</a></p>
+          <h2>How much variation can one component explain?</h2>
+          <p>A survey summary can put a lower bound on the first principal component. Explore how the analysis method changes that bound, then see what happens when you rotate two components.</p>
+          <p><a class="action" href="#components">Explore component bounds and rotation ${arrow}</a></p>
           <h2>Test other explanations</h2>
           <p>We try different seeds, shift where a sequence starts, and shuffle whole rows to preserve relationships between questions. These checks help identify which steps matter. They do not give a probability that any particular explanation is true.</p>
           <div class="alternative">
@@ -267,6 +274,45 @@
         </aside>
       </div>`;
     pairing.mount(main.querySelector("#pair-demo"));
+  }
+
+  function componentExample(params) {
+    const steps = units => [
+      "component_bound.py component_example.json" + (units === 1 ? " --units 1" : ""),
+      "python -m unittest test_component_bound"
+    ];
+    const state = components.settings(params);
+    main.innerHTML = `
+      ${backRow("#methods", "Methods")}
+      <div class="headline">
+        <div class="card-meta">Methods · Synthetic examples</div>
+        <h1>How small can the first component be?</h1>
+        <p>The first principal component combines survey questions into one score that captures as much variation as possible. Could it explain just 39%? Even without the individual answers, a summary table can help us check.</p>
+      </div>
+      <div id="component-demo"></div>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>When does the check apply?</h2>
+          <p>Use separate groups of questions with no overlap. Each scale must be a sum or average of its items. The raw Cronbach’s alpha and Pearson correlations between scores must use the same cases, coding and weights as the component analysis.</p>
+          <p>Check whether the analysis changed the diagonal of the item correlation matrix or rotated the loadings. Here, every percentage uses the total number of standardized items as its denominator, even if some scales are missing from the summary.</p>
+          <p>A conflict is a reason to check those choices. An open result means the lower bound alone cannot decide. This calculation cannot measure common-method bias or tell us anyone’s intent.</p>
+        </section>
+        <aside class="reference">
+          <h2>Reproduce the examples</h2>
+          <p>Run these commands from a local copy of the <a href="${repository}">repository</a>. The first follows the selected rounding allowance. The tests include the rotation example.</p>
+          ${commands(steps(state.units))}
+          <div class="links">
+            ${fileLink("Derivation and assumptions", "COMPONENTS.md")}
+            ${fileLink("Synthetic inputs (JSON)", "component_example.json")}
+            ${fileLink("Bound calculation", "component_bound.py")}
+            ${fileLink("Test cases", "test_component_bound.py")}
+          </div>
+        </aside>
+      </div>`;
+    components.mount(main.querySelector("#component-demo"), state, (query, units) => {
+      main.querySelector(".commands code").textContent = commandText(steps(units));
+      history.replaceState(null, "", "#components?" + query);
+    });
   }
 
   function corrections() {
@@ -324,12 +370,14 @@
     else if (study) detail(study, new URLSearchParams(query));
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
+    else if (path === "components") componentExample(new URLSearchParams(query));
     else if (path === "corrections") corrections();
     else main.innerHTML = `<div class="headline"><h1>Page unavailable</h1><p><a href="#studies">Browse all studies</a></p></div>`;
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
+    const example = path === "pairing" || path === "components";
     document.querySelectorAll(".top nav a").forEach(link => {
-      if (link.hash === (study || isIndex ? "#studies" : path === "pairing" ? "#methods" : "#" + path)) link.setAttribute("aria-current", study || path === "pairing" ? "true" : "page");
+      if (link.hash === (study || isIndex ? "#studies" : example ? "#methods" : "#" + path)) link.setAttribute("aria-current", study || example ? "true" : "page");
       else link.removeAttribute("aria-current");
     });
     if (first) return;

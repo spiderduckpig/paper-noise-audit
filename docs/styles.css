@@ -212,6 +212,136 @@ code {font-family: inherit}
   .pair-check td, .pair-check th {font-size: .9rem; padding: 10px 4px}
   .pair-controls > div {gap: 6px}
 }
+/* The component examples share the palette and spacing of the study figures. */
+#component-demo {
+  --tone: var(--green); --accent: #344d88; --band: #b9c9e5; --stroke: #859e94;
+  font-variant-numeric: tabular-nums
+}
+.comp-section {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start; gap: 24px clamp(32px, 6vw, 84px); padding-block: 36px;
+  border-bottom: 1px solid var(--rule)
+}
+.comp-section h2 {margin: 8px 0 14px}
+.comp-section p {color: #30443f; text-wrap: pretty}
+.comp-section p.comp-muted {color: var(--muted); font-size: .94rem; margin-top: 10px}
+.comp-label, .comp-row, .comp-ends, .comp-totals, .comp-dial dl div {
+  display: flex; justify-content: space-between; gap: 12px; align-items: center
+}
+.comp-label, .comp-choice {font-weight: 600}
+.comp-label {margin-top: 20px}
+.comp-label span {color: var(--tone); font: 400 2.65rem/1 var(--serif); letter-spacing: -.055em}
+.comp-inputs input {display: block; cursor: pointer; accent-color: var(--green)}
+.comp-inputs input[type=range] {height: 38px; margin: 7px 0 9px}
+.comp-inputs input[type=range]:focus-visible {outline-offset: 0}
+.comp-format {display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 6px; margin-block: -6px 7px; font-size: .94rem}
+.comp-format label, .comp-format button {display: inline-flex; align-items: center; min-height: 40px; cursor: pointer}
+.comp-format input {width: 18px; height: 18px; margin: 0 8px 0 0}
+.comp-format button {font-weight: 600; text-decoration: underline; text-underline-offset: .25em}
+.comp-ends {font-size: .9rem; color: var(--muted); margin-block: -4px 12px}
+.comp-choice {display: block; margin-block: 22px 8px}
+.comp-inputs select {width: 100%; font-size: 1rem}
+.comp-bounds, .comp-rotation {
+  background: var(--white); padding: clamp(18px, 2.2vw, 32px);
+  border: 1px solid var(--rule); border-radius: 12px
+}
+.comp-section figcaption {font: 400 1.6rem/1.2 var(--serif); letter-spacing: -.03em}
+.comp-legend {display: flex; flex-wrap: wrap; gap: 4px 20px; margin-block: 12px 16px; color: var(--muted); font-size: .88rem}
+.comp-legend span, .comp-dial dt {display: inline-flex; align-items: center; gap: 9px}
+.comp-legend span::before, .comp-dial dt::before {
+  content: ""; display: inline-block; flex-shrink: 0; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--tone)
+}
+.comp-legend span + span::before {border-radius: 2px; background: var(--band); border-inline: 1px solid var(--accent); width: 14px; height: 14px}
+.comp-method {border-top: 1px solid var(--rule); padding-block: 12px}
+.comp-row {line-height: 1.35}
+.comp-row strong {font-weight: 600}
+.comp-verdict {font-size: .88rem; color: var(--muted); white-space: nowrap}
+.comp-conflict .comp-verdict {font-weight: 650; color: #8a3b1d}
+.comp-row + .comp-row {gap: 18px; margin-block: 6px}
+.comp-track {position: relative; flex: 1; min-width: 0; height: 20px}
+.comp-track::before, .comp-track::after, .comp-track span {content: ""; position: absolute; top: 50%; transform: translateY(-50%)}
+.comp-track::before {left: 0; width: 100%; height: 2px; background: var(--stroke)}
+.comp-track::after {left: var(--report); width: var(--band-width); box-sizing: border-box; height: 100%; background: var(--band); border-inline: 1px solid var(--accent)}
+.comp-track span {left: var(--bound); z-index: 1; height: 12px; width: 12px; margin-left: -6px; background: var(--tone); border-radius: 50%; outline: 2px solid var(--white)}
+.comp-value {color: var(--tone); font: 600 1rem/1.4 var(--mono)}
+.comp-method p {font-size: .91rem; line-height: 1.48; color: var(--muted)}
+.comp-section .comp-message {background: #e4f1e9; color: var(--tone); font-weight: 600; border-radius: 7px; padding: 12px 15px; margin-top: 6px}
+.comp-details {grid-column: 1/-1; border-radius: 8px; background: #eaf0e9; padding: 9px clamp(14px, 2vw, 26px)}
+.comp-details summary {cursor: pointer; font-weight: 600; color: var(--tone); padding-block: 10px}
+.comp-details summary:hover {text-decoration: underline; text-underline-offset: 4px}
+.comp-details p {margin-block: 12px; max-width: 79ch}
+.comp-formula {font: italic 1.08em var(--serif); white-space: nowrap}
+.comp-tables {display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); gap: 24px 8%; padding-block: 12px}
+.comp-tables table {border-collapse: collapse; font-size: .94rem; text-align: right}
+.comp-tables caption {text-align: left; padding-bottom: 8px; font-weight: 650}
+.comp-tables :is(th, td) {border-bottom: 1px solid #162e2930; padding: 6px 2px}
+.comp-tables th:first-child {text-align: left}
+.comp-presets {display: flex; gap: 10px; flex-wrap: wrap; margin-block: 18px}
+.comp-presets button {
+  padding: 7px 14px; min-height: 44px; border: 1px solid #aebbb3;
+  border-radius: 7px; background: var(--white); font-size: .95rem; font-weight: 600
+}
+.comp-presets [aria-pressed=true] {background: var(--tone); color: white; border-color: var(--tone)}
+.comp-dial {display: grid; grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr); align-items: center; gap: 8%; margin-block: 14px 18px}
+.comp-dial .chart {max-width: 184px; margin-inline: auto; fill: none; stroke-width: 2}
+.comp-dial .comp-ring, .comp-dial .comp-cross {stroke: #b2c0b7; stroke-width: 1}
+.comp-dial .comp-cross {stroke-dasharray: 4 4}
+.comp-dial .comp-first {stroke: var(--tone); fill: var(--tone)}
+.comp-dial .comp-second {stroke: var(--accent); fill: var(--accent)}
+.comp-dial .comp-origin {fill: var(--ink)}
+.comp-dial dl div {color: var(--tone); padding-block: 11px; border-bottom: 1px solid var(--rule)}
+.comp-dial dl div + div {color: var(--accent)}
+.comp-dial dt {font-weight: 600}
+.comp-dial dl div + div dt::before {transform: rotate(45deg); border-radius: 0; background: var(--accent)}
+.comp-dial dd {font: 400 clamp(1.6rem, 2.7vw, 2.25rem)/1.2 var(--serif); letter-spacing: -.04em}
+.comp-stripe {display: grid; border-radius: 5px; overflow: hidden; height: 18px}
+.comp-stripe span {background: var(--tone)}
+.comp-stripe span + span {background: var(--accent); border-left: 2px solid var(--white)}
+.comp-stripe span:last-child {background: #dbe2da}
+.comp-totals {font-size: .91rem; color: var(--muted); margin-block: 8px 18px}
+@media (max-width: 1000px) {
+  .comp-dial {gap: 5%}
+  .comp-dial dl div {display: block; padding-block: 4px}
+  .comp-dial dd {margin-left: 18px}
+}
+@media (max-width: 780px) {
+  .comp-section, .comp-tables {grid-template-columns: minmax(0, 1fr)}
+  .comp-section {padding-block: 28px}
+  .comp-tables {max-width: 32rem; margin-inline: auto}
+  .comp-dial {gap: 8%}
+  .comp-dial dl div {display: flex; padding-block: 12px}
+  .comp-dial dd {font-size: 2rem; margin: 0}
+}
+@media (max-width: 480px) {
+  .comp-dial dl div {display: block; padding-block: 6px}
+  .comp-dial dd {font-size: 1.65rem; margin-left: 18px}
+  .comp-presets button {padding-inline: 10px; font-size: .9rem}
+  .comp-totals, .comp-legend {font-size: .825rem; gap: 6px 12px}
+  .comp-tables table {font-size: .87rem}
+  .comp-row + .comp-row {gap: 10px}
+  .comp-value {font-size: .9rem}
+}
+@media (forced-colors: active) {
+  .comp-track::before {border-top: 1px solid CanvasText}
+  .comp-track span, .comp-dial dt::before, .comp-legend span::before {border: 2px solid CanvasText}
+  .comp-dial .chart * {stroke: CanvasText}
+  .comp-stripe span {border: 1px solid CanvasText}
+  .comp-presets [aria-pressed=true] {outline: 2px solid Highlight}
+}
+@media print {
+  .comp-section, .comp-tables {grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 16px; font-size: 10pt}
+  .comp-section {padding-block: 18px}
+  .comp-inputs, .comp-bounds, .comp-rotation, .comp-details {break-inside: avoid}
+  .comp-inputs input, .comp-ends, .comp-format, .comp-presets {display: none}
+  .comp-tables {max-width: none; margin-inline: 0}
+  .comp-bounds, .comp-rotation {padding: 14px}
+  .comp-method {padding-block: 8px}
+  .comp-method p, .comp-section p.comp-muted {font-size: 9.5pt}
+  .comp-track, .comp-dial, .comp-stripe, .comp-legend {print-color-adjust: exact}
+  #component-demo + .guide {display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 18px; margin-top: 22px}
+  #component-demo + .guide .reference {margin: 0; padding: 12px; break-inside: avoid}
+}
 @media (max-width: 1050px) {
   :root {--gutter: 4vw; scroll-padding-top: 100px}
   .card-meta {font-size: .72rem}
