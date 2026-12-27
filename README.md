@@ -113,6 +113,10 @@ Open [the study index](docs/index.html) locally and choose **Methods → Explore
 
 [Can the first component explain so little?](COMPONENTS.md) A scale correlation table, raw reliability coefficients and item counts can bound the leading unrotated component even when the questionnaire responses are unavailable. The [synthetic example](component_example.json) demonstrates how rounding, extraction and rotation affect interpretation. Run it with `uv run --locked component_bound.py component_example.json`.
 
+## Checking a reported sample size
+
+[Which sample sizes fit the item summaries?](ITEMS.md) A synthetic questionnaire illustrates how rounding, missing responses and the definition of kurtosis affect the answer. Check four item summaries without access to individual responses with `uv run --locked item_moments.py item_example.csv --n 200 --search 4 500`.
+
 ## Evidence tables
 
 | Question | File |
