@@ -219,7 +219,9 @@
       ["controls", "Regression", "How large can one category be?",
         "Use 24 fitted predictions to check a proposed category count. See how rounding changes the limit.", "Check category counts"],
       ["mediation", "Mediation", "Does the mediated share fit?",
-        "Use four signed t statistics to check the reported paths and the percentage attributed to a mediator.", "Check a mediated share"]
+        "Use four signed t statistics to check the reported paths and the percentage attributed to a mediator.", "Check a mediated share"],
+      ["score", "Score bands", "Can this score reach the reported AUC?",
+        "Edit counts for five yes or no questions. See how the score bands constrain the area under the ROC curve.", "Check score bands"]
     ];
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -342,6 +344,36 @@
     });
   }
 
+  function scoreExample(params) {
+    main.innerHTML = `
+      ${backRow("#tools", "All tools")}
+      <div class="headline md-headline">
+        <div class="card-meta">Tools · Synthetic example</div>
+        <h1>Can this score reach the reported AUC?</h1>
+        <p>Each yes adds one point. How well could five questions separate cases from controls if we know only the score bands and a limit on each answer count?</p>
+      </div>
+      <section id="score-demo" aria-label="Score band calculator"></section>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Why do the item limits matter?</h2>
+          <p>Anyone in the top band needs at least four yes answers on four different questions. Even if there are plenty of yes answers overall, a shortage on particular questions can rule out the whole table. Try the last example above.</p>
+          <h2>How high could the area go?</h2>
+          <p>Compare each case with each control. A higher case score earns a point, a tie earns half a point and a lower score earns zero. The average is the empirical area under the ROC curve, or AUC.</p>
+          <p>Start everyone at the bottom of their band. Raise cases by one point where possible, starting in the band with the most controls. Each increase breaks all ties within that band in favor of one case. To find the lower endpoint, raise controls instead.</p>
+        </section>
+        <aside class="reference">
+          <h2>When can I use this?</h2>
+          <p>Check that the area uses these same records and an unweighted count of yes answers, with higher scores favoring cases. Adjusted estimates, other samples and continuous predictions can give different answers.</p>
+          <p>The limits allow any smaller item count. Passing the check leaves open whether a specific area is attainable. A discrepancy calls for checking the definitions and the underlying tables. It cannot establish intent.</p>
+          <div class="links">${fileLink("Proof and other table sizes", "SCORE_BANDS.md")}</div>
+        </aside>
+      </div>`;
+    scoreTool.mount(main.querySelector("#score-demo"), params, query => {
+      main.querySelector("[data-copy]").disabled = query === null;
+      history.replaceState(null, "", "#score" + (query ? "?" + query : ""));
+    });
+  }
+
   function methods() {
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -362,6 +394,9 @@
           <h2>Can one category hold that many rows?</h2>
           <p>Even when a regression file omits category labels, its fitted predictions can limit how many rows share one category. Change the proposed count and the rounding allowance in a small example.</p>
           <p><a class="action" href="#controls">Check category counts ${arrow}</a></p>
+          <h2>Can a score separate two groups this well?</h2>
+          <p>Score bands determine which pairs are already in order. The number of yes answers available on each question limits how many ties within a band can be broken.</p>
+          <p><a class="action" href="#score">Check score bands ${arrow}</a></p>
           <h2>Does the mediated share fit?</h2>
           <p>In simple linear mediation, the total path combines a direct link and an indirect one through a mediator. See how four rounded <i>t</i> statistics constrain the share attributed to that indirect path.</p>
           <p><a class="action" href="#mediation">Check a mediated share ${arrow}</a></p>
@@ -515,6 +550,7 @@
     else if (path === "moments") itemExample();
     else if (path === "controls") controlExample(new URLSearchParams(query));
     else if (path === "mediation") mediationExample(new URLSearchParams(query));
+    else if (path === "score") scoreExample(new URLSearchParams(query));
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
     else if (path === "components") componentExample(new URLSearchParams(query));
@@ -523,7 +559,7 @@
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     const example = path === "pairing" || path === "components";
-    const tool = path === "moments" || path === "controls" || path === "mediation";
+    const tool = path === "moments" || path === "controls" || path === "mediation" || path === "score";
     const selected = study || isIndex ? "#studies" : example ? "#methods" : tool ? "#tools" : "#" + path;
     document.querySelectorAll(".top nav a").forEach(link => {
       if (link.hash === selected) link.setAttribute("aria-current", study || example || tool ? "true" : "page");
