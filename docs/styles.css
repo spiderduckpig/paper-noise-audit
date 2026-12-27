@@ -175,6 +175,43 @@ code {font-family: inherit}
 .more {margin-top: 20px; display: flex; gap: 12px 30px; flex-wrap: wrap; font-size: 1rem}
 .reference {background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: clamp(17px, 2.3vw, 32px)}
 .reference .button {margin: 22px 0 8px}
+#pair-demo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(32px, 6vw, 90px);
+  padding-block: 38px; border-bottom: 1px solid var(--rule)
+}
+#pair-demo h2 {font-size: clamp(1.6rem, 2.5vw, 1.85rem); margin-bottom: 14px}
+#pair-demo p {color: #30443f; text-wrap: pretty}
+.pair-controls {margin-block: 16px 8px}
+.pair-controls > div {
+  display: grid; grid-template-columns: minmax(6em, 1fr) repeat(2, minmax(64px, .72fr));
+  align-items: center; gap: 10px; padding-block: 7px; border-top: 1px solid var(--rule)
+}
+.pair-controls small {display: block; color: var(--muted); font-size: .9em}
+.pair-controls button {
+  border-radius: 7px; font-weight: 650; min-height: 44px; font-size: 1.15rem;
+  border: 1px solid #aebbb3; font-variant-numeric: tabular-nums; background: var(--white)
+}
+.pair-controls button span {font-weight: 400; font-size: .82rem; margin-right: .45em}
+.pair-controls [aria-pressed=true] {background: var(--green); color: white; border-color: var(--green)}
+.pair-presets {display: flex; gap: 24px}
+.pair-presets button {text-decoration: underline; text-underline-offset: .3em; min-height: 42px}
+.pair-check table {border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100%; text-align: right}
+.pair-check td, .pair-check th {border-bottom: 1px solid var(--rule); padding: 11px 8px}
+.pair-check th:first-child {text-align: left; padding-left: 0}
+.pair-check tbody th {font-weight: 400}
+.pair-check td:last-child {color: var(--green); font-weight: 650; white-space: nowrap}
+.pair-check td.pair-diff {color: #7e3619; background: #f8e6d8}
+.pair-message {margin-top: 18px; font-weight: 600}
+.pair-answer {grid-column: 1 / -1; background: #eaf0e9; border-radius: 9px; padding: 14px 20px}
+.pair-answer summary {cursor: pointer; color: var(--green); font-weight: 650; padding-block: 6px}
+.pair-answer p {margin-block: 10px 5px; max-width: 73ch}
+@media (max-width: 780px) {
+  #pair-demo {grid-template-columns: minmax(0, 1fr)}
+}
+@media (max-width: 420px) {
+  .pair-check td, .pair-check th {font-size: .9rem; padding: 10px 4px}
+  .pair-controls > div {gap: 6px}
+}
 @media (max-width: 1050px) {
   :root {--gutter: 4vw; scroll-padding-top: 100px}
   .card-meta {font-size: .72rem}

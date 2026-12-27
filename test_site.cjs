@@ -11,12 +11,20 @@ const methods = local("METHODS.md");
 assert.match(index, /truth-seeking experiment/);
 assert.match(index, /no claim of fraud or misconduct/);
 assert.deepEqual(Array.from(data.studies, s => s.id), ["advertising","buying","teachers"]);
-for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "mark.svg"]) {
+for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "mark.svg"]) {
   const source = local("docs/" + filename);
   assert.doesNotMatch(source, /[A-Za-z]:[\\/]Users[\\/]|scratch[\\/]|cache[\\/]|gh[pousr]_[\w]{24,}/i);
   assert.doesNotMatch(source, /<script\b[^>]*src=["']http|\bfetch\s*\(|localStorage|sessionStorage/);
   if (filename.endsWith(".js")) new vm.Script(source);
 }
+const pairing = vm.runInNewContext(local("docs/pairing.js") + "\npairing", {}, {timeout: 1000});
+const examples = Array.from({length: 16}, (_,i) => pairing.compare(i));
+assert.equal(examples.filter(x => x.subgroup).length, 1);
+assert.equal(examples.filter(x => x.overall).length, 1);
+assert.ok(examples[0].subgroup && examples[15].overall);
+assert.equal(examples.filter(x => x.subgroup && x.overall).length, 0);
+assert.equal(examples.filter(x => x.ok[4]).length, 4);
+assert.match(index, /src="\.\/pairing\.js"/);
 const select = [[0,1,2,3],[0,1,5,6],[0,3,2,7]];
 let checked = 0;
 for (const [n,s] of data.studies.entries()) {

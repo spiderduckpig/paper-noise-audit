@@ -103,6 +103,10 @@ uv run --locked row_order.py cache/survey/files/9kb3djy4r5_1_0.xlsx --fields 7:3
 
 No finite tool covers arbitrary shuffling, user-defined generators, unknown seeds or processing. A score alone cannot establish fabrication. The high-value step is to find an independently checkable consequence for an actual published result.
 
+## Checking two versions of a dataset
+
+[Can the same rows explain two tables?](PAIRING.md) This separate method tests whether any mixture of two aligned score files can explain overlapping means and sample standard deviations. The four-row example is entirely synthetic. Run it with `uv run --locked paired_scores.py`.
+
 ## Evidence tables
 
 | Question | File |

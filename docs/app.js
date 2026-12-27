@@ -218,6 +218,9 @@
           <h2>Check the paper separately</h2>
           <p>We compare reconstructed values with specific tables and figures. For the consumer surveys, we recalculate standardized alpha, a measure of consistency among questions, and ratios comparing different scales. We count matches to the precision the authors printed.</p>
           <p>For the teacher study we compare correlations, positions in charts and weekly totals. Agreement connects a public file to the reported numbers. A public reconstruction designed to preserve the results could also agree.</p>
+          <h2>Can two tables come from the same rows?</h2>
+          <p>Different drafts can use different copies of a file. With just four invented rows, you can test every possible mixture of two versions and see which printed numbers agree.</p>
+          <p><a class="action" href="#pairing">Try the four-row example ${arrow}</a></p>
           <h2>Test other explanations</h2>
           <p>We try different seeds, shift where a sequence starts, and shuffle whole rows to preserve relationships between questions. These checks help identify which steps matter. They do not give a probability that any particular explanation is true.</p>
           <div class="alternative">
@@ -242,6 +245,28 @@
           </div>
         </aside>
       </div>`;
+  }
+
+  function pairExample() {
+    main.innerHTML = `
+      <div class="back-row"><a class="back" href="#methods">← Methods</a></div>
+      <div class="headline">
+        <div class="card-meta">Methods · Synthetic example</div>
+        <h1>Can the same rows explain both tables?</h1>
+        <p>One table reports four group means. Another reports an overall mean and standard deviation. All the scores here are invented. Can you match all six numbers at once?</p>
+      </div>
+      <section id="pair-demo" aria-label="Compare two versions of four rows"></section>
+      <div class="columns guide">
+        <section class="prose"><h2>What a disagreement tells us</h2>
+          <p>The exercise assumes the same rows appear in both tables and each score comes from one of two files. A later correction, different groups, survey weights or a third version could change the answer. A conflict gives us a question to check with the analysis history.</p>
+        </section>
+        <aside class="reference">
+          <h2>Run the comparison</h2>
+          ${commands(["paired_scores.py"])}
+          <div class="links">${fileLink("Calculation and limits", "PAIRING.md")}${fileLink("Source code", "paired_scores.py")}</div>
+        </aside>
+      </div>`;
+    pairing.mount(main.querySelector("#pair-demo"));
   }
 
   function corrections() {
@@ -298,12 +323,13 @@
     if (isIndex) index(new URLSearchParams(query));
     else if (study) detail(study, new URLSearchParams(query));
     else if (path === "methods") methods();
+    else if (path === "pairing") pairExample();
     else if (path === "corrections") corrections();
     else main.innerHTML = `<div class="headline"><h1>Page unavailable</h1><p><a href="#studies">Browse all studies</a></p></div>`;
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     document.querySelectorAll(".top nav a").forEach(link => {
-      if (link.hash === (study || isIndex ? "#studies" : "#" + path)) link.setAttribute("aria-current", study ? "true" : "page");
+      if (link.hash === (study || isIndex ? "#studies" : path === "pairing" ? "#methods" : "#" + path)) link.setAttribute("aria-current", study || path === "pairing" ? "true" : "page");
       else link.removeAttribute("aria-current");
     });
     if (first) return;
