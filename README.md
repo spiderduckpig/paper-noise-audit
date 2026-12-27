@@ -117,6 +117,10 @@ Open [the study index](docs/index.html) locally and choose **Methods → Explore
 
 [Which sample sizes fit the item summaries?](ITEMS.md) A synthetic questionnaire illustrates how rounding, missing responses and the definition of kurtosis affect the answer. Check four item summaries without access to individual responses with `uv run --locked item_moments.py item_example.csv --n 200 --search 4 500`.
 
+## Checking unknown exclusions
+
+[Could exclusions explain two loadings?](EXCLUSIONS.md) Test every choice of retained rows and allow blanks to take any value in a specified range. This applies when both loadings are correlations with the same score. Try the [synthetic data](correlation_example.csv) with `uv run --locked correlation_bound.py correlation_example.csv --keep 28 --loadings .90 .87 --blank 1 5`.
+
 ## Evidence tables
 
 | Question | File |
