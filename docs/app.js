@@ -208,6 +208,66 @@
     });
   }
 
+  function tools() {
+    const entries = [
+      ["moments", "Sample size", "Which counts fit the table?",
+        "Enter a mean and standard deviation for each question. Add skewness and kurtosis to narrow the search.", "Check item summaries"],
+      ["components", "Principal components", "How much variation is enough?",
+        "Compare a reported percentage with three lower bounds and see what happens when two components rotate.", "Explore component bounds"],
+      ["pairing", "Data versions", "Can two tables use the same rows?",
+        "Choose scores from two versions of a file. Test every possible combination against six reported statistics.", "Compare four rows"]
+    ];
+    main.innerHTML = `${backRow()}
+      <div class="headline">
+        <h1>Interactive tools</h1>
+        <p>Try a statistical check with invented numbers. Each tool runs in your browser and works offline.</p>
+      </div>
+      <section class="tool-list" aria-label="Statistical tools">
+        ${entries.map(([id, label, title, text, action], i) => `<article>
+          <div class="card-meta">0${i+1} · ${label}</div>
+          <div><h2>${title}</h2><p>${text}</p></div>
+          <a class="action" href="#${id}">${action} ${arrow}</a>
+        </article>`).join("")}
+      </section>
+      <div class="next"><a href="#methods">How the checks work</a><a href="#corrections">Suggest a correction</a></div>`;
+  }
+
+  function itemExample() {
+    main.innerHTML = `
+      <div class="back-row"><a class="back" href="#tools">${arrow} All tools</a></div>
+      <div class="headline">
+        <div class="card-meta">Tools · Synthetic examples</div>
+        <h1>Which sample sizes fit?</h1>
+          <p>When answers are whole numbers, even rounded statistics can narrow down how many people answered each question.</p>
+      </div>
+      <div id="item-demo"></div>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>What counts as a fit?</h2>
+          <p>Each item must have a possible set of whole-number frequencies across its score levels. Those frequencies must add up to the sample size and reproduce every supplied statistic within its rounding interval. A common count can work with different frequencies for each question.</p>
+          <p>Use individual, unweighted questions on one scale of consecutive integers. The calculation assumes a positive standard deviation. Weights, averages of multiple questions, imputed values and transformations may break these assumptions.</p>
+            <p>Keep the number of decimal places you see in the table. With the default rounding rule, 0.860 covers 0.8595 through 0.8605. Typing 0.86 widens the interval to 0.855 through 0.865.</p>
+          <h2>What can change the answer?</h2>
+          <p>Check for skipped questions, different groups, reversed signs, lost trailing zeros and the software’s definitions of skewness and kurtosis. A table may show the number enrolled even when fewer people answered an item.</p>
+          <p>Even a single match applies only to the range and assumptions checked. It cannot identify people, link their answers across questions, prove the actual sample size or establish intent.</p>
+        </section>
+        <aside class="reference">
+          <h2>Reproduce the four-item example</h2>
+          <p>In a local copy of the <a href="${repository}">repository</a>, run the original example and tests.</p>
+          ${commands(["item_moments.py item_example.csv --n 200 --search 4 500", "python -m unittest test_item_moments"])}
+          <p>The command-line checker requires all four statistics. This page can also leave skewness or kurtosis unspecified.</p>
+            <p>The browser checks up to 2,000 counts at a time, from 4 to 1,000,000. Slow searches stop with an incomplete result.</p>
+          <div class="links">
+            ${fileLink("Calculation and assumptions", "ITEMS.md")}
+            ${fileLink("Example table (CSV)", "item_example.csv")}
+            ${fileLink("Python checker", "item_moments.py")}
+            ${fileLink("Control examples", "test_item_moments.py")}
+          </div>
+        </aside>
+      </div>`;
+    itemTool.mount(main.querySelector("#item-demo"));
+  }
+
   function methods() {
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -222,6 +282,9 @@
           <h2>Check the paper separately</h2>
           <p>We compare reconstructed values with specific tables and figures. For the consumer surveys, we recalculate standardized alpha, a measure of consistency among questions, and ratios comparing different scales. We count matches to the precision the authors printed.</p>
           <p>For the teacher study we compare correlations, positions in charts and weekly totals. Agreement connects a public file to the reported numbers. A public reconstruction designed to preserve the results could also agree.</p>
+          <h2>Which sample sizes fit the item summaries?</h2>
+          <p>On a scale of whole numbers, each question’s scores must add up to an integer. Rounded means, standard deviations and the shape of each distribution constrain how many answers are possible.</p>
+          <p><a class="action" href="#moments">Check item summaries ${arrow}</a></p>
           <h2>Can two tables come from the same rows?</h2>
           <p>Different drafts can use different copies of a file. With just four invented rows, you can test every possible mixture of two versions and see which printed numbers agree.</p>
           <p><a class="action" href="#pairing">Try the four-row example ${arrow}</a></p>
@@ -368,6 +431,8 @@
     status.textContent = "";
     if (isIndex) index(new URLSearchParams(query));
     else if (study) detail(study, new URLSearchParams(query));
+    else if (path === "tools") tools();
+    else if (path === "moments") itemExample();
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
     else if (path === "components") componentExample(new URLSearchParams(query));
@@ -376,8 +441,9 @@
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     const example = path === "pairing" || path === "components";
+    const selected = study || isIndex ? "#studies" : example ? "#methods" : path === "moments" ? "#tools" : "#" + path;
     document.querySelectorAll(".top nav a").forEach(link => {
-      if (link.hash === (study || isIndex ? "#studies" : example ? "#methods" : "#" + path)) link.setAttribute("aria-current", study || example ? "true" : "page");
+      if (link.hash === selected) link.setAttribute("aria-current", study || example || path === "moments" ? "true" : "page");
       else link.removeAttribute("aria-current");
     });
     if (first) return;

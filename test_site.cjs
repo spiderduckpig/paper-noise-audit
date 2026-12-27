@@ -11,7 +11,7 @@ const methods = local("METHODS.md");
 assert.match(index, /truth-seeking experiment/);
 assert.match(index, /no claim of fraud or misconduct/);
 assert.deepEqual(Array.from(data.studies, s => s.id), ["advertising","buying","teachers"]);
-for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "mark.svg"]) {
+for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "moments.js", "moments-ui.js", "mark.svg"]) {
   const source = local("docs/" + filename);
   assert.doesNotMatch(source, /[A-Za-z]:[\\/]Users[\\/]|scratch[\\/]|cache[\\/]|gh[pousr]_[\w]{24,}/i);
   assert.doesNotMatch(source, /<script\b[^>]*src=["']http|\bfetch\s*\(|localStorage|sessionStorage/);
@@ -28,6 +28,18 @@ assert.match(index, /src="\.\/pairing\.js"/);
 assert.match(index, /src="\.\/components\.js"/);
 const app = local("docs/app.js");
 assert.match(app, /href="#components"/);
+assert.match(index, /href="#tools"/);
+for (const name of ["moments", "moments-ui"]) assert.ok(index.includes('src="./' + name + '.js"'));
+const moments = vm.runInNewContext(local("docs/moments.js") + "\nmoments", {}, {timeout: 1000});
+const survey = local("item_example.csv").trim().split(/\r?\n/).slice(1).map(r => r.split(","));
+assert.deepEqual(JSON.parse(JSON.stringify(moments.examples[0].rows)), survey);
+const questions = survey.map(r => moments.intervals(r));
+const compatible = (n) => questions.map(q => moments.audit(q,n).fits);
+assert.deepEqual(compatible(200), [false,false,false,false]);
+const counts = Array.from({length:497}, (_,i) => i+4).filter(n => compatible(n).every(Boolean));
+assert.deepEqual(counts, [183]);
+assert.throws(() => moments.audit(questions[0],183,{}, {remaining:0}), moments.WorkLimit);
+assert.throws(() => moments.intervals(["3.0","-1.0","",""]));
 assert.match(app, /path === "components"/);
 for (const file of ["COMPONENTS.md", "component_example.json", "component_bound.py", "test_component_bound.py"]) {
   assert.ok(app.includes('"' + file + '"') && local(file).length, file);
