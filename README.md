@@ -125,6 +125,8 @@ Open [the study index](docs/index.html) locally and choose **Methods → Explore
 
 [How large could one category be?](CONTROLS.md) A file can omit categorical predictors and still include saved regression predictions. Use their rounding intervals to test the reported counts, even with arbitrary interactions among categories. The [synthetic example](control_example.csv) shows how a proposed count of 14 can exceed a limit of eight.
 
+[Can a sequence of draws reproduce a histogram?](BINNED_DRAWS.md) Check every shift and scale for a candidate sequence, with optional reflection, rounding and clipping. The invented example in `uv run --locked binned_draws.py binned_example.json` has many exact fits. A second example works at only one scale.
+
 [Can a grouped score reach the reported AUC?](SCORE_BANDS.md) Check score bands and upper limits on the number of yes answers. The five-question example shows how a single group can make the stated discrimination impossible.
 
 [Can four t statistics tell us the mediated percentage?](MEDIATION.md) Check a simple linear mediation table using signed t ratios and residual degrees of freedom. The worked examples include two different sample sizes that yield the same four displayed statistics.

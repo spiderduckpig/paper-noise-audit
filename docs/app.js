@@ -221,7 +221,9 @@
       ["mediation", "Mediation", "Does the mediated share fit?",
         "Use four signed t statistics to check the reported paths and the percentage attributed to a mediator.", "Check a mediated share"],
       ["score", "Score bands", "Can this score reach the reported AUC?",
-        "Edit counts for five yes or no questions. See how the score bands constrain the area under the ROC curve.", "Check score bands"]
+        "Edit counts for five yes or no questions. See how the score bands constrain the area under the ROC curve.", "Check score bands"],
+      ["histogram", "Random draws", "Could these draws yield this histogram?",
+        "See which shifts, scales and rounding rules can reproduce a chart. Try a reversed sequence or a near miss.", "Compare histograms"]
     ];
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -344,6 +346,33 @@
     });
   }
 
+  function histogramExample() {
+    main.innerHTML = `
+      <div class="back-row"><a class="back" href="#tools">${arrow} All tools</a></div>
+      <div class="headline md-headline">
+        <div class="card-meta">Tools · Synthetic example</div>
+        <h1>Could these draws yield this histogram?</h1>
+        <p>Try shifting and scaling one set of numbers to reproduce a chart. Check every possible scale at once, including reversed draws and different ways to round.</p>
+      </div>
+      <section id="binned-demo" aria-label="Histogram calculator"></section>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Why look at running totals?</h2>
+          <p>In the original example, five observations fall below the first cut and nine below the second. For increasing values, the fifth smallest draw must land below 1 and the sixth must reach at least 1. Each cut puts a limit on the shift and scale.</p>
+          <p>The smallest gap is the least possible value of the largest absolute difference in these totals across all cuts. A gap of zero reproduces all the bars. The program checks both directions unless you choose one.</p>
+          <h2>Try a boundary case</h2>
+          <p>Choose <strong>Exact tie</strong>. Values 0.5, 1.5 and 2.5 round to 0, 2 and 2 under ties to even. Change the rounding to <strong>Nearest, ties up</strong>. Now no shift and scale can reproduce the same histogram.</p>
+        </section>
+        <aside class="reference">
+          <h2>What does a fit mean?</h2>
+          <p>A match shows one way to make the chart. Binning discards order and many distinct inputs can fit. Testing many candidates increases the chance of a match. Neither a fit nor a miss establishes the origin of observations or anyone’s intent.</p>
+          <p>The command-line version can generate seeded draws or fit several charts with one shared transformation.</p>
+          <div class="links">${fileLink("Derivation and examples", "BINNED_DRAWS.md")}${fileLink("Python source", "binned_draws.py")}</div>
+        </aside>
+      </div>`;
+    binnedTool.mount(main.querySelector("#binned-demo"));
+  }
+
   function scoreExample(params) {
     main.innerHTML = `
       ${backRow("#tools", "All tools")}
@@ -397,6 +426,9 @@
           <h2>Can a score separate two groups this well?</h2>
           <p>Score bands determine which pairs are already in order. The number of yes answers available on each question limits how many ties within a band can be broken.</p>
           <p><a class="action" href="#score">Check score bands ${arrow}</a></p>
+          <h2>Can a sequence of draws reproduce the bars?</h2>
+          <p>Each cut in a histogram restricts the possible shifts and scales. Combine those limits to check an entire chart.</p>
+          <p><a class="action" href="#histogram">Compare histograms ${arrow}</a></p>
           <h2>Does the mediated share fit?</h2>
           <p>In simple linear mediation, the total path combines a direct link and an indirect one through a mediator. See how four rounded <i>t</i> statistics constrain the share attributed to that indirect path.</p>
           <p><a class="action" href="#mediation">Check a mediated share ${arrow}</a></p>
@@ -551,6 +583,7 @@
     else if (path === "controls") controlExample(new URLSearchParams(query));
     else if (path === "mediation") mediationExample(new URLSearchParams(query));
     else if (path === "score") scoreExample(new URLSearchParams(query));
+    else if (path === "histogram") histogramExample();
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
     else if (path === "components") componentExample(new URLSearchParams(query));
@@ -559,7 +592,7 @@
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     const example = path === "pairing" || path === "components";
-    const tool = path === "moments" || path === "controls" || path === "mediation" || path === "score";
+    const tool = path === "moments" || path === "controls" || path === "mediation" || path === "score" || path === "histogram";
     const selected = study || isIndex ? "#studies" : example ? "#methods" : tool ? "#tools" : "#" + path;
     document.querySelectorAll(".top nav a").forEach(link => {
       if (link.hash === selected) link.setAttribute("aria-current", study || example || tool ? "true" : "page");

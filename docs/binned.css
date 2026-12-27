@@ -1,0 +1,49 @@
+#binned-demo {padding: 20px 0 30px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums}
+#binned-demo [hidden] {display: none}
+.bd-grid {display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(24px,5vw,72px); align-items: start}
+.bd-grid p {font-size: .95rem; color: var(--muted); margin: 6px 0 12px; line-height: 1.48}
+.bd-form h2 {font-size: 1.65rem}
+.bd-form label {display: block; font-weight: 600; margin-top: 14px}
+.bd-form :is(input, select, textarea) {display: block; width: 100%; border: 1px solid #8ea59b; border-radius: 7px;
+  margin-top: 5px; min-height: 44px; background-color: var(--white); font-weight: 400; color: var(--ink)}
+.bd-form input, .bd-form textarea {padding: 10px 12px; font: 1rem/1.4 var(--mono); letter-spacing: -.015em}
+.bd-form textarea {resize: vertical}
+.bd-form textarea:focus-visible {outline: 3px solid #2059ac; outline-offset: 4px}
+.bd-form [aria-invalid=true] {background: #fff0e0; border-color: #92471e}
+.bd-pair {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px}
+.bd-form select {padding-left: 10px; padding-right: 31px; background-position: right 9px center}
+.bd-output {border-radius: 12px; padding: clamp(20px,3.2vw,42px); background: #e7f1eb; --tone: var(--green)}
+.bd-output.bd-warning {background: #f5efe4; --tone: #92471e}
+.bd-output :is(h2,.card-meta) {color: var(--tone)}
+.bd-output h2 {font-size: clamp(2rem,3.8vw,3.4rem); margin: 7px 0 12px}
+.bd-output h3 {font-size: 1.45rem}
+.bd-output p {color: #364f47}
+.bd-output details {border-top: 1px solid #a8bbb2; margin-top: 22px; padding-top: 16px}
+.bd-output summary {font-size: .98rem; font-weight: 600; cursor: pointer; color: var(--green)}
+.bd-output table {width: 100%; text-align: right; background: transparent; border-collapse: collapse; font-size: .92rem}
+.bd-output th, .bd-output td {padding: 7px; font-size: inherit; text-align: right; border-bottom: 1px solid #bcc9c1}
+.bd-output td:first-child, .bd-output th:first-child {text-align: left}
+.bd-legend {display: flex; gap: 22px; flex-wrap: wrap; font-size: .88rem; margin-top: 27px}
+.bd-legend span::before {content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; background: var(--green)}
+#bd-bars {height: 164px; display: flex; gap: 1.25%; align-items: stretch; border-bottom: 1px solid #6f8b80;
+  margin-top: 28px; background: repeating-linear-gradient(to bottom, #809c8e40 0px 1px, transparent 1px 25%)}
+#bd-bars div {display: flex; flex: 1; align-items: end; gap: 4%; justify-content: center}
+#bd-bars i {width: 43%; max-width: 32px; background: var(--green); border-radius: 2px 2px 0 0; position: relative}
+#bd-bars i b {position: absolute; left: 50%; transform: translateX(-50%); bottom: 100%; font: 600 .82rem/1.6 var(--sans)}
+#bd-bars i+i, .bd-legend span+span::before {background: repeating-linear-gradient(-45deg,#9a502c 0 4px,#e4a573 4px 6px)}
+.bd-key {font-size: .86rem; color: var(--muted); text-align: center; margin: 8px 0 28px}
+.bd-grid .bd-formula {font: 1.04rem/1.5 var(--mono); color: var(--ink); overflow-wrap: anywhere}
+#bd-exact {margin-top: 12px; overflow-wrap: anywhere}
+@media(max-width: 860px) {.bd-grid {grid-template-columns: minmax(0,1fr)}}
+@media(max-width: 490px) {
+  #bd-bars i b {font-size: .68rem}
+  .bd-pair:first-of-type {grid-template-columns: minmax(0,1fr); gap: 0}
+  .bd-output th, .bd-output td {padding: 5px 2px}
+  .bd-legend {gap: 12px}
+}
+@media(forced-colors: active) {
+  #bd-bars i, .bd-legend span::before {forced-color-adjust: none; background: CanvasText}
+  #bd-bars i+i, .bd-legend span+span::before {background: Highlight}
+  .bd-form [aria-invalid=true] {border: 2px dashed CanvasText}
+}
+@media print {.bd-output {print-color-adjust: exact; break-inside: avoid}}

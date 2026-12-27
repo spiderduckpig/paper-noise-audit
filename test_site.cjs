@@ -11,12 +11,34 @@ const methods = local("METHODS.md");
 assert.match(index, /truth-seeking experiment/);
 assert.match(index, /no claim of fraud or misconduct/);
 assert.deepEqual(Array.from(data.studies, s => s.id), ["advertising","buying","teachers"]);
-for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "controls.js", "mediation.js", "moments.js", "moments-ui.js", "mark.svg"]) {
+for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "controls.js", "mediation.js", "moments.js", "moments-ui.js", "binned.css", "binned.js", "mark.svg"]) {
   const source = local("docs/" + filename);
   assert.doesNotMatch(source, /[A-Za-z]:[\\/]Users[\\/]|scratch[\\/]|cache[\\/]|gh[pousr]_[\w]{24,}/i);
   assert.doesNotMatch(source, /<script\b[^>]*src=["']http|\bfetch\s*\(|localStorage|sessionStorage/);
   if (filename.endsWith(".js")) new vm.Script(source);
 }
+const bins = vm.runInNewContext(local("docs/binned.js")+"\nbinnedTool", {}, {timeout:1000});
+const exampleHistogram = JSON.parse(local("binned_example.json"));
+for (const key of ["cuts", "counts", "draws"]) {
+  assert.deepEqual(bins.examples[0][key].split(", ").map(Number), exampleHistogram[key].map(Number));
+}
+const fits = bins.examples.map(x => bins.evaluate(x).fits);
+assert.deepEqual(Array.from(fits,x => x[0].error),[0,0,1,0]);
+assert.equal(fits[0][1].error,1);
+assert.equal(bins.exact(fits[0][0].lo),"25/14");
+assert.equal(bins.exact(fits[0][0].hi),"200/91");
+assert.equal(fits[1][0].sign,-1);
+assert.equal(bins.exact(fits[3][0].offset),"1/2");
+assert.ok(fits[3][0].lo.closed && fits[3][0].hi.closed);
+assert.equal(bins.evaluate({...bins.examples[3],rounding:"nearest"}).fits[0].error,1);
+assert.equal(bins.evaluate({...bins.examples[0],low:"5",high:"5"}).fits[0].error,17);
+for (const [key,value] of Object.entries({draws:"a",cuts:"0,0",counts:"-1",high:"-4",step:"0",origin:"2e30"})) {
+  assert.equal(bins.evaluate({...bins.examples[0],[key]:value}).invalid.key,key);
+}
+assert.match(index,/src="\.\/binned\.js"/);
+assert.match(index,/href="\.\/binned\.css"/);
+assert.match(local("docs/app.js"),/path === "histogram"/);
+console.log("Histogram examples checked, including exact endpoints, reversal, clip limits and a tie.");
 const pairing = vm.runInNewContext(local("docs/pairing.js") + "\npairing", {}, {timeout: 1000});
 const examples = Array.from({length: 16}, (_,i) => pairing.compare(i));
 assert.equal(examples.filter(x => x.subgroup).length, 1);
