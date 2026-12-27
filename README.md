@@ -107,6 +107,10 @@ No finite tool covers arbitrary shuffling, user-defined generators, unknown seed
 
 [Can the same rows explain two tables?](PAIRING.md) This separate method tests whether any mixture of two aligned score files can explain overlapping means and sample standard deviations. The four-row example is entirely synthetic. Run it with `uv run --locked paired_scores.py`.
 
+## Checking a reported first component
+
+[Can the first component explain so little?](COMPONENTS.md) A scale correlation table, raw reliability coefficients and item counts can bound the leading unrotated component even when the questionnaire responses are unavailable. The [synthetic example](component_example.json) demonstrates how rounding, extraction and rotation affect interpretation. Run it with `uv run --locked component_bound.py component_example.json`.
+
 ## Evidence tables
 
 | Question | File |
