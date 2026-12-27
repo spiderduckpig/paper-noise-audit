@@ -217,7 +217,9 @@
       ["pairing", "Data versions", "Can two tables use the same rows?",
         "Choose scores from two versions of a file. Test every possible combination against six reported statistics.", "Compare four rows"],
       ["controls", "Regression", "How large can one category be?",
-        "Use 24 fitted predictions to check a proposed category count. See how rounding changes the limit.", "Check category counts"]
+        "Use 24 fitted predictions to check a proposed category count. See how rounding changes the limit.", "Check category counts"],
+      ["mediation", "Mediation", "Does the mediated share fit?",
+        "Use four signed t statistics to check the reported paths and the percentage attributed to a mediator.", "Check a mediated share"]
     ];
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -309,6 +311,37 @@
     });
   }
 
+  function mediationExample(params) {
+    main.innerHTML = `
+      ${backRow("#tools", "All tools")}
+      <div class="headline md-headline">
+        <div class="card-meta">Tools · Synthetic example</div>
+        <h1>Does the mediated share fit?</h1>
+        <p>Suppose 26.7% of the link between X and Y runs through M. Can four rounded <i>t</i> statistics support that percentage?</p>
+      </div>
+      <section id="mediation-demo" aria-label="Mediation check"></section>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Why do the paths have to agree?</h2>
+          <p>In simple linear mediation, the total coefficient for X equals its direct coefficient plus the indirect effect through M. Each <i>t</i> statistic uses its own standard error. The square roots below put the terms on a common scale so we can compare them.</p>
+          <p class="md-formula">C√(d + B²) = D√(d + 1 + A²) + AB</p>
+          <p>The left side comes from the total path. The right side adds the direct and indirect terms. Divide AB by the left side and multiply by 100 to get the mediated percentage. When the paths have opposite signs, that percentage can be negative or exceed 100%.</p>
+          <h2>What could explain a mismatch?</h2>
+          <p>Check signs, decimal places, missing rows, controls and residual degrees of freedom. The ranges allow the same statistic to take different values in different terms. Overlap passes a necessary check and leaves the model unresolved. A discrepancy calls for review and cannot establish intent.</p>
+        </section>
+        <aside class="reference">
+          <h2>When can I use this?</h2>
+          <p>Use ordinary least squares with one mediator, an intercept, identical rows and controls, and conventional regression standard errors. Use the full model’s residual degrees of freedom <i>d</i> for Y on X and M, including the controls. With no other controls, <i>d</i> is the sample size minus three.</p>
+          <p>Different checks are needed for bootstrap, robust or clustered standard errors, weights, multilevel or logistic regression, interactions and multiple mediators. A numerical fit cannot establish causality.</p>
+          <div class="links">${fileLink("Calculation and assumptions", "MEDIATION.md")}</div>
+        </aside>
+      </div>`;
+    mediationTool.mount(main.querySelector("#mediation-demo"), params, query => {
+      main.querySelector("[data-copy]").disabled = query === null;
+      history.replaceState(null, "", "#mediation" + (query ? "?" + query : ""));
+    });
+  }
+
   function methods() {
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -329,6 +362,9 @@
           <h2>Can one category hold that many rows?</h2>
           <p>Even when a regression file omits category labels, its fitted predictions can limit how many rows share one category. Change the proposed count and the rounding allowance in a small example.</p>
           <p><a class="action" href="#controls">Check category counts ${arrow}</a></p>
+          <h2>Does the mediated share fit?</h2>
+          <p>In simple linear mediation, the total path combines a direct link and an indirect one through a mediator. See how four rounded <i>t</i> statistics constrain the share attributed to that indirect path.</p>
+          <p><a class="action" href="#mediation">Check a mediated share ${arrow}</a></p>
           <h2>Can two tables come from the same rows?</h2>
           <p>Different drafts can use different copies of a file. With just four invented rows, you can test every possible mixture of two versions and see which printed numbers agree.</p>
           <p><a class="action" href="#pairing">Try the four-row example ${arrow}</a></p>
@@ -478,6 +514,7 @@
     else if (path === "tools") tools();
     else if (path === "moments") itemExample();
     else if (path === "controls") controlExample(new URLSearchParams(query));
+    else if (path === "mediation") mediationExample(new URLSearchParams(query));
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
     else if (path === "components") componentExample(new URLSearchParams(query));
@@ -486,7 +523,7 @@
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     const example = path === "pairing" || path === "components";
-    const tool = path === "moments" || path === "controls";
+    const tool = path === "moments" || path === "controls" || path === "mediation";
     const selected = study || isIndex ? "#studies" : example ? "#methods" : tool ? "#tools" : "#" + path;
     document.querySelectorAll(".top nav a").forEach(link => {
       if (link.hash === selected) link.setAttribute("aria-current", study || example || tool ? "true" : "page");

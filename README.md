@@ -125,6 +125,8 @@ Open [the study index](docs/index.html) locally and choose **Methods → Explore
 
 [How large could one category be?](CONTROLS.md) A file can omit categorical predictors and still include saved regression predictions. Use their rounding intervals to test the reported counts, even with arbitrary interactions among categories. The [synthetic example](control_example.csv) shows how a proposed count of 14 can exceed a limit of eight.
 
+[Can four t statistics tell us the mediated percentage?](MEDIATION.md) Check a simple linear mediation table using signed t ratios and residual degrees of freedom. The worked examples include two different sample sizes that yield the same four displayed statistics.
+
 ## Evidence tables
 
 | Question | File |

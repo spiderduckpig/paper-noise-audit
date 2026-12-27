@@ -11,7 +11,7 @@ const methods = local("METHODS.md");
 assert.match(index, /truth-seeking experiment/);
 assert.match(index, /no claim of fraud or misconduct/);
 assert.deepEqual(Array.from(data.studies, s => s.id), ["advertising","buying","teachers"]);
-for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "controls.js", "moments.js", "moments-ui.js", "mark.svg"]) {
+for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "controls.js", "mediation.js", "moments.js", "moments-ui.js", "mark.svg"]) {
   const source = local("docs/" + filename);
   assert.doesNotMatch(source, /[A-Za-z]:[\\/]Users[\\/]|scratch[\\/]|cache[\\/]|gh[pousr]_[\w]{24,}/i);
   assert.doesNotMatch(source, /<script\b[^>]*src=["']http|\bfetch\s*\(|localStorage|sessionStorage/);
@@ -105,6 +105,64 @@ assert.equal(control.coverage([[-edge, edge], [edge, 2n * edge]], 1).limit, 2);
 assert.equal(control.coverage([[-edge, edge], [edge + 1n, 2n * edge]], 1).limit, 1);
 console.log("Checked 24 synthetic predictions, five allowances and 252 interval sets.");
 assert.match(app, /href="#components"/);
+assert.match(index, /src="\.\/mediation\.js"/);
+assert.match(app, /href="#mediation"/);
+assert.match(app, /path === "mediation"/);
+assert.match(app, /"MEDIATION\.md"/);
+const mediation = vm.runInNewContext(local("docs/mediation.js") + "\nmediationTool", {}, {timeout: 1000});
+{
+  const {sample, examples, unit, interval, overlaps, evaluate, display} = mediation;
+  const check = edits => evaluate({...sample, ...edits});
+  const base = check({});
+  assert.equal(sample.c, ((2*Math.sqrt(92 + 2.4**2) + 7.2) / 10).toFixed(3));
+  assert.ok(base.overlap && base.shareOverlap);
+  assert.deepEqual(Array.from(base.nearby.filter(x => x.overlap), x => x.df), [91]);
+  assert.deepEqual(Array.from(display(base.pct, unit, 3)), ["26.681", "26.711"]);
+  assert.deepEqual(Array.from(display(base.total)), ["26.9645", "26.9755"]);
+  assert.deepEqual(Array.from(display(base.sum)), ["26.9668", "26.9827"]);
+  assert.equal(check({df: "92"}).overlap, false);
+  assert.equal(check(examples.higher).shareOverlap, false);
+  assert.equal(check({share: "27"}).shareOverlap, true);
+  assert.equal(check({share: "27.0"}).shareOverlap, false);
+  assert.equal(check({share: ""}).shareOverlap, null);
+  assert.equal(check({c: "−0.000"}).pct, null);
+  assert.equal(check(examples.zero).overlap, true);
+  assert.ok(check(examples.opposite).pct[1] < 0n);
+  const suppression = check({d: "-0.300", c: "0.423", share: "170.1"});
+  assert.ok(suppression.overlap && suppression.shareOverlap && suppression.pct[0] > 100n*unit);
+  assert.ok(overlaps(interval("−2.301"), interval("-2.300")));
+  assert.ok(!overlaps([0n, unit], [unit + 1n, 2n * unit]));
+  for (const df of ["", "-1", "0", "91.0", "1e3", "10000000"]) assert.ok(check({df}).errors.df);
+  for (const a of ["", "1.2", "1.2222", "NaN", "<b>", "±1.000"]) assert.ok(check({a}).errors.a);
+  for (const share of ["1e-3", "3..5", "Infinity", "1.0001"]) assert.ok(check({share}).errors.share);
+  // Construct valid rounded rows, including negative and zero paths. Independent
+  // corner calculations check the sharp percentage bounds across all signs.
+  let generated = 0;
+  for (const df of [1, 6, 91, 4000])
+  for (const a of [-3.2, 0, 2.4])
+  for (const b of [-4, 0, 3])
+  for (const d of [-1.8, 0, 1.5]) {
+    const c = (d * Math.sqrt(df + 1 + a*a) + a*b) / Math.sqrt(df + b*b);
+    const t = c.toFixed(3);
+    const percentage = (x, y, z) => 100*x*y/(z*Math.sqrt(df + y*y));
+    const result = check({df, a:a.toFixed(3), b:b.toFixed(3), c:t, d:d.toFixed(3),
+      share: c ? percentage(a,b,c).toFixed(2) : ""});
+    generated++;
+    assert.ok(result.overlap);
+    if (!Number(t)) {
+      assert.equal(result.pct, null);
+      continue;
+    }
+    assert.ok(result.shareOverlap);
+    const ends = x => [x - .0005, x + .0005];
+    const corners = ends(a).flatMap(x => ends(b).flatMap(y => ends(+t).map(z => percentage(x,y,z))));
+    const exact = [Math.min(...corners), Math.max(...corners)];
+    result.pct.forEach((v, j) => assert.ok(Math.abs(Number(v)/Number(unit) - exact[j]) < 1e-9));
+  }
+  assert.equal(generated, 108);
+  console.log("Checked 108 signed mediation examples, including zero totals and opposing paths.");
+}
+
 assert.match(index, /href="#tools"/);
 for (const name of ["moments", "moments-ui"]) assert.ok(index.includes('src="./' + name + '.js"'));
 const moments = vm.runInNewContext(local("docs/moments.js") + "\nmoments", {}, {timeout: 1000});
