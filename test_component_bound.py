@@ -6,6 +6,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 import numpy as np
+from scipy.linalg import cho_factor, cho_solve
 
 from component_bound import certify
 
@@ -86,8 +87,10 @@ class BoundsTest(unittest.TestCase):
             sd = np.sqrt(np.diag(raw))
             r = raw / np.outer(sd, sd)
             s = summaries(raw, counts, 2 + i % 3)
-            # Direct regression against all other items by block inversion.
-            initial = r - np.diag(1 / np.diag(np.linalg.inv(r)))
+            # The covariance is positive definite. Use a Cholesky solve for
+            # the precision matrix in the multiple-correlation calculation.
+            precision = cho_solve(cho_factor(r), np.eye(n))
+            initial = r - np.diag(1 / np.diag(precision))
             reduced = r - np.diag(rng.uniform(0, 1, n))
             for mode, matrix in [("pca", r), ("smc", initial), ("reduced", reduced)]:
                 bound = certify(**s, mode=mode)

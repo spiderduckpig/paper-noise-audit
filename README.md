@@ -121,6 +121,10 @@ Open [the study index](docs/index.html) locally and choose **Methods → Explore
 
 [Could exclusions explain two loadings?](EXCLUSIONS.md) Test every choice of retained rows and allow blanks to take any value in a specified range. This applies when both loadings are correlations with the same score. Try the [synthetic data](correlation_example.csv) with `uv run --locked correlation_bound.py correlation_example.csv --keep 28 --loadings .90 .87 --blank 1 5`.
 
+## Checking reported category counts
+
+[How large could one category be?](CONTROLS.md) A file can omit categorical predictors and still include saved regression predictions. Use their rounding intervals to test the reported counts, even with arbitrary interactions among categories. The [synthetic example](control_example.csv) shows how a proposed count of 14 can exceed a limit of eight.
+
 ## Evidence tables
 
 | Question | File |

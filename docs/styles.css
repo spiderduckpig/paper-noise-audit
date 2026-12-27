@@ -618,6 +618,131 @@ code {font-family: inherit}
   #item-demo + .guide .reference {padding: 12px; margin: 0; break-inside: avoid}
   #item-demo + .guide .links a {padding-block: 6px}
 }
+/* Category counts from rounded predictions */
+.ct-headline {padding-block: 16px 24px}
+.ct-headline p {max-width: 830px; margin-top: 12px}
+#control-demo {
+  --tone: var(--green); --guide: #425ca1; --rust: #863b1c;
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start; gap: 24px clamp(30px, 6vw, 82px);
+  padding-block: 27px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums
+}
+#control-demo p {text-wrap: pretty}
+#control-demo button, .ct-details summary {
+  min-height: 42px; color: var(--green); font-size: .94rem; font-weight: 600; cursor: pointer
+}
+#control-demo button {text-decoration: underline; text-underline-offset: .25em}
+#control-demo button:hover {text-decoration-thickness: 2px}
+.ct-title, .ct-count, .ct-limits, .ct-presets, .ct-placements {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px 14px; flex-wrap: wrap
+}
+.ct-setup fieldset {min-width: 0; border: 0; padding: 0; margin: 17px 0 0}
+.ct-setup legend, .ct-setup .ct-count, .ct-setup .ct-error {padding: 0; font-weight: 600}
+.ct-options {display: flex; gap: 8px; margin-top: 8px}
+.ct-options label {position: relative; flex: 1; cursor: pointer}
+.ct-options input {position: absolute; width: 1px; height: 1px; opacity: 0}
+.ct-options span {
+  display: flex; justify-content: center; align-items: center; text-align: center;
+  min-height: 44px; padding: 7px; color: var(--tone); background: var(--white);
+  border: 1px solid #90a99d; border-radius: 7px; font-weight: 600
+}
+.ct-options span:hover {border-color: var(--tone)}
+.ct-options input:checked + span {background: var(--tone); color: white; border-color: var(--tone)}
+.ct-options input:focus-visible + span {outline: 3px solid #2059ac; outline-offset: 3px}
+#ct-rule {margin: 12px 0 16px; color: #30443f}
+#ct-value {color: var(--green); font: 400 2.75rem/1 var(--serif); letter-spacing: -.045em}
+#ct-count {display: block; height: 38px; accent-color: var(--tone); cursor: pointer; margin: 3px 0 0}
+.ct-limits {font-size: .88rem; color: var(--muted)}
+.ct-presets {justify-content: start; gap: 20px; margin-top: -3px}
+#ct-result {color: var(--tone); background: #e4f1e9; margin-top: 12px; padding: 13px 16px 16px; border-radius: 8px}
+#ct-result.ct-excess {background: #faeddd; color: var(--rust)}
+#ct-status {font-weight: 600; line-height: 1.4}
+.ct-meter {display: grid; grid-template-columns: repeat(24,minmax(0,1fr)); gap: 3px; margin-top: 11px}
+.ct-meter span {height: 16px; background: #fffefa; border: 1px solid #c3cfc7; border-radius: 2px}
+.ct-meter .ct-room {background: #c1ddcc; border-color: #64947f}
+.ct-meter .ct-used {background: var(--tone); border-color: var(--tone)}
+.ct-meter .ct-extra {background: repeating-linear-gradient(-45deg, #9c4520 0 2px, transparent 2px 4px); border-color: #9c4520}
+.ct-error {display: block; margin: 8px 0 6px}
+#ct-error {width: 100%; font-size: 1rem}
+#ct-hint, .ct-key, .ct-placements {font-size: .94rem; line-height: 1.5; color: var(--muted)}
+#ct-hint {margin-top: 8px}
+.ct-figure {padding: clamp(17px, 2.3vw, 30px); border: 1px solid var(--rule); background: var(--white); border-radius: 12px}
+.ct-figure figcaption {font: 400 clamp(1.47rem, 2.3vw, 1.9rem)/1.2 var(--serif); letter-spacing: -.035em; text-wrap: balance}
+.ct-legend {display: flex; flex-wrap: wrap; gap: 5px 20px; margin: 14px 0; font-size: .89rem; color: var(--muted)}
+.ct-legend span {display: inline-flex; align-items: center; gap: 8px}
+.ct-legend span::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--tone); background: var(--tone)
+}
+.ct-legend span:nth-child(2)::before {border-color: #637871; background: var(--white)}
+.ct-legend span:last-child::before {width: 0; height: 15px; border-color: var(--guide); border-radius: 0}
+#ct-plot {display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 9px; color: var(--muted); font-size: .8rem}
+#ct-plot .chart {max-width: none; fill: currentColor; font-size: inherit}
+.ct-y {position: relative; text-align: right}
+.ct-y span {position: absolute; right: 0; transform: translateY(-50%)}
+.ct-y span:first-child {top: 2px; font-size: .76rem}
+.ct-x {grid-column: 2; text-align: center}
+#ct-plot rect {fill: #f0f3ed}
+.ct-axis {stroke: #8d9e94}
+.ct-guides {stroke: var(--guide); stroke-width: 1.7; fill: var(--guide)}
+.ct-hit {stroke: var(--tone); fill: var(--tone); stroke-width: 1.1}
+.ct-miss {stroke: #687b73; fill: var(--white); stroke-width: 1.4}
+.ct-hit line {stroke-width: 3.5}
+.ct-miss line {stroke-width: 2}
+.ct-placements {margin-top: 8px; border-block: 1px solid var(--rule); min-height: 46px; gap: 0 8px}
+.ct-key {margin-top: 13px}
+.ct-details {grid-column: 1/-1; background: #eaf0e9; border-radius: 8px; padding: 8px clamp(14px, 2vw, 26px)}
+.ct-details summary {padding-block: 10px}
+.ct-details summary:hover {text-decoration: underline; text-underline-offset: 4px}
+.ct-details p {margin: 12px 0; max-width: 80ch; color: #30443f}
+.ct-tables {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px 6%; margin: 20px 0 16px}
+.ct-tables table {border-collapse: collapse; font-size: .92rem; text-align: right}
+.ct-tables caption {text-align: left; padding-bottom: 8px; font-weight: 600}
+.ct-tables :is(td,th) {border-bottom: 1px solid #162e2930; padding: 6px 3px}
+.ct-tables th:first-child {text-align: left}
+@media (max-width: 960px) {
+  .ct-tables {grid-template-columns: minmax(0,1fr); max-width: 33rem; margin-inline: auto}
+  .ct-options span {font-size: .9rem}
+}
+@media (max-width: 780px) {
+  #control-demo {grid-template-columns: minmax(0,1fr); padding-block: 18px}
+  .ct-headline {padding-block: 12px 18px}
+  .ct-setup fieldset {margin-top: 12px}
+  #ct-rule {margin-block: 10px}
+}
+@media (max-width: 490px) {
+  .ct-options span {font-size: .9rem; padding-inline: 3px}
+  .ct-legend {font-size: .8rem; gap: 4px 12px}
+  .ct-legend span {gap: 5px}
+  .ct-tables table {font-size: .82rem}
+  .ct-tables th, .ct-tables td {padding: 6px 2px}
+  .ct-tables td:last-child {max-width: 8rem}
+  .ct-placements, #control-demo .ct-placements button {font-size: .85rem}
+  .ct-minor text {display: none}
+}
+@media (max-width: 365px) {
+  #ct-error {font-size: .9rem; padding-inline: 8px 30px}
+  .ct-placements {flex-direction: column; padding-top: 10px}
+  .ct-tables table, .ct-options span {font-size: .78rem}
+}
+@media (forced-colors: active) {
+  .ct-legend span::before, .ct-meter span {border-color: CanvasText}
+  .ct-legend span:first-child::before {forced-color-adjust: none; background: CanvasText}
+  .ct-meter .ct-extra {border: 3px double CanvasText}
+  .ct-meter .ct-room {border: 2px dotted CanvasText}
+  .ct-options input:checked + span {border: 3px solid Highlight}
+  #ct-plot rect {fill: Canvas}
+  .ct-hit circle, .ct-meter .ct-used {forced-color-adjust: none; fill: CanvasText; background: CanvasText}
+  .ct-miss circle {fill: Canvas; stroke: CanvasText}
+  .ct-guides {forced-color-adjust: none; stroke: LinkText; fill: LinkText}
+  .ct-hit, .ct-miss, .ct-axis {stroke: CanvasText}
+}
+@media print {
+  #control-demo {grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); padding-block: 16px; gap: 14px; print-color-adjust: exact}
+  #control-demo .ct-options, #ct-count, .ct-limits, .ct-placements, .ct-setup legend {display: none}
+  .ct-figure {padding: 12px; break-inside: avoid}
+  #ct-plot .chart {max-width: none}
+  .ct-tables table {break-inside: avoid}
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {transition: none !important}
 }

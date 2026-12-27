@@ -215,7 +215,9 @@
       ["components", "Principal components", "How much variation is enough?",
         "Compare a reported percentage with three lower bounds and see what happens when two components rotate.", "Explore component bounds"],
       ["pairing", "Data versions", "Can two tables use the same rows?",
-        "Choose scores from two versions of a file. Test every possible combination against six reported statistics.", "Compare four rows"]
+        "Choose scores from two versions of a file. Test every possible combination against six reported statistics.", "Compare four rows"],
+      ["controls", "Regression", "How large can one category be?",
+        "Use 24 fitted predictions to check a proposed category count. See how rounding changes the limit.", "Check category counts"]
     ];
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -268,6 +270,45 @@
     itemTool.mount(main.querySelector("#item-demo"));
   }
 
+  function controlExample(params) {
+    const state = controlTool.settings(params);
+    const steps = () => [controlTool.command(state), "python -m unittest test_control_margins"];
+    main.innerHTML = `
+      ${backRow("#tools", "All tools")}
+      <div class="headline ct-headline">
+        <div class="card-meta">Tools · Synthetic example</div>
+        <h1>How large can one category be?</h1>
+        <p>Can we check counts without the category labels? Try using just the scores and fitted predictions from 24 invented rows.</p>
+      </div>
+      <section id="control-demo" aria-label="Category count experiment"></section>
+      <div class="columns guide">
+        <section class="prose">
+          <h2>Why is there a limit?</h2>
+          <p>Subtract the score’s contribution from each fitted prediction. The amount left over is the <strong>offset</strong> for that combination of categories. Rounding gives each row a small interval of possible offsets.</p>
+          <p>Hold one category of B fixed. A has only two levels, so those rows can share at most two offsets. A vertical line through an interval marks a possible offset for that row. Even if two intervals only touch at one endpoint, a line there can cover both.</p>
+          <p>We try every way to place the lines at interval ends and count each row once. This finds the largest number the lines can cover. It allows rounding errors to vary separately for every row, so the real limit could be lower.</p>
+          <h2>When does this check apply?</h2>
+          <p>Use ordinary unweighted linear regression with an intercept, one set of complete rows, standardized fitted values and the unadjusted R². All continuous terms must be included at full precision, with the same slopes in every category. The categories can interact with one another.</p>
+          <p>Check the analysis sample, additional categories, missing values, recoding and masking before interpreting a discrepancy. A count within the limit remains unresolved. This check cannot verify every count together, identify who belongs to a group or establish intent.</p>
+        </section>
+        <aside class="reference">
+          <h2>Reproduce these settings</h2>
+          <p>In a local copy of the <a href="${repository}">repository</a>, run the example and tests. The first command follows both proposed counts and the prediction allowance.</p>
+          ${commands(steps())}
+          <div class="links">
+            ${fileLink("Calculation and assumptions", "CONTROLS.md")}
+            ${fileLink("Invented rows (CSV)", "control_example.csv")}
+            ${fileLink("Python checker", "control_margins.py")}
+            ${fileLink("Test cases", "test_control_margins.py")}
+          </div>
+        </aside>
+      </div>`;
+    controlTool.mount(main.querySelector("#control-demo"), state, query => {
+      main.querySelector(".commands code").textContent = commandText(steps());
+      history.replaceState(null, "", "#controls?" + query);
+    });
+  }
+
   function methods() {
     main.innerHTML = `${backRow()}
       <div class="headline">
@@ -285,6 +326,9 @@
           <h2>Which sample sizes fit the item summaries?</h2>
           <p>On a scale of whole numbers, each question’s scores must add up to an integer. Rounded means, standard deviations and the shape of each distribution constrain how many answers are possible.</p>
           <p><a class="action" href="#moments">Check item summaries ${arrow}</a></p>
+          <h2>Can one category hold that many rows?</h2>
+          <p>Even when a regression file omits category labels, its fitted predictions can limit how many rows share one category. Change the proposed count and the rounding allowance in a small example.</p>
+          <p><a class="action" href="#controls">Check category counts ${arrow}</a></p>
           <h2>Can two tables come from the same rows?</h2>
           <p>Different drafts can use different copies of a file. With just four invented rows, you can test every possible mixture of two versions and see which printed numbers agree.</p>
           <p><a class="action" href="#pairing">Try the four-row example ${arrow}</a></p>
@@ -433,6 +477,7 @@
     else if (study) detail(study, new URLSearchParams(query));
     else if (path === "tools") tools();
     else if (path === "moments") itemExample();
+    else if (path === "controls") controlExample(new URLSearchParams(query));
     else if (path === "methods") methods();
     else if (path === "pairing") pairExample();
     else if (path === "components") componentExample(new URLSearchParams(query));
@@ -441,9 +486,10 @@
 
     document.title = (isIndex ? "Study index" : main.querySelector("h1").textContent) + " · " + name;
     const example = path === "pairing" || path === "components";
-    const selected = study || isIndex ? "#studies" : example ? "#methods" : path === "moments" ? "#tools" : "#" + path;
+    const tool = path === "moments" || path === "controls";
+    const selected = study || isIndex ? "#studies" : example ? "#methods" : tool ? "#tools" : "#" + path;
     document.querySelectorAll(".top nav a").forEach(link => {
-      if (link.hash === selected) link.setAttribute("aria-current", study || example || path === "moments" ? "true" : "page");
+      if (link.hash === selected) link.setAttribute("aria-current", study || example || tool ? "true" : "page");
       else link.removeAttribute("aria-current");
     });
     if (first) return;

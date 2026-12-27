@@ -11,7 +11,7 @@ const methods = local("METHODS.md");
 assert.match(index, /truth-seeking experiment/);
 assert.match(index, /no claim of fraud or misconduct/);
 assert.deepEqual(Array.from(data.studies, s => s.id), ["advertising","buying","teachers"]);
-for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "moments.js", "moments-ui.js", "mark.svg"]) {
+for (const filename of ["index.html", "styles.css", "app.js", "charts.js", "data.js", "pairing.js", "components.js", "controls.js", "moments.js", "moments-ui.js", "mark.svg"]) {
   const source = local("docs/" + filename);
   assert.doesNotMatch(source, /[A-Za-z]:[\\/]Users[\\/]|scratch[\\/]|cache[\\/]|gh[pousr]_[\w]{24,}/i);
   assert.doesNotMatch(source, /<script\b[^>]*src=["']http|\bfetch\s*\(|localStorage|sessionStorage/);
@@ -27,6 +27,83 @@ assert.equal(examples.filter(x => x.ok[4]).length, 4);
 assert.match(index, /src="\.\/pairing\.js"/);
 assert.match(index, /src="\.\/components\.js"/);
 const app = local("docs/app.js");
+assert.match(index, /src="\.\/controls\.js"/);
+assert.match(app, /href="#controls"/);
+assert.match(app, /path === "controls"/);
+for (const file of ["CONTROLS.md", "control_example.csv", "control_margins.py", "test_control_margins.py"]) {
+  assert.ok(app.includes('"' + file + '"') && local(file).length, file);
+}
+const control = vm.runInNewContext(local("docs/controls.js") + "\ncontrolTool", {}, {timeout: 1000});
+const controlRows = local("control_example.csv").trim().split(/\r?\n/).slice(1);
+assert.deepEqual(Array.from(control.rows, row => row.join(",")), controlRows);
+const controlState = query => ({...control.settings(new URLSearchParams(query))});
+const initial = {levels: 3, two: 12, three: 14, placement: 1, error: "0.0000005"};
+assert.deepEqual(controlState(""), initial);
+assert.deepEqual(controlState("levels=2&two=24&three=8&error=0.15&placement=2"), {levels: 2, two: 24, three: 8, placement: 2, error: "0.15"});
+assert.deepEqual(controlState("levels=4&two=11&three=25&error=0"), initial);
+assert.deepEqual(controlState("levels=02&two=15.1&three=-8&error=%3Cscript%3E"), initial);
+assert.match(control.command(initial), /--counts 12 14 --tolerance 0\.0000005 --exact$/);
+assert.throws(() => control.intervals("-1"));
+assert.throws(() => control.coverage([], 1));
+assert.throws(() => control.coverage([[2,1]], 1));
+assert.throws(() => control.coverage([[0,1]], 0));
+// The narrow case is the CSV example. The remaining limits use the same rows
+// and progressively wider tolerances in control_margins.py --exact.
+const limits = [[8,12], [8,12], [16,20], [20,24], [24,24]];
+assert.deepEqual(Array.from(control.errors), ["0.0000005", "0.10", "0.15", "0.45", "0.60"]);
+for (const [i, error] of control.errors.entries()) {
+  const model = control.intervals(error);
+  const {unit, ranges, minSlope, maxSlope} = model;
+  assert.equal(typeof unit, "bigint");
+  assert.ok(Math.abs(Number(minSlope) / Number(unit) - 0.19817134198491276) < 1e-15);
+  assert.ok(Math.abs(Number(maxSlope) / Number(unit) - 0.19871156802334974) < 1e-15);
+  for (const k of [2, 3]) {
+    const {limit, markers} = control.illustrate(model, k);
+    assert.equal(limit, limits[i][k-2]);
+    assert.ok(markers.length);
+    for (const {hits, lines} of markers) {
+      assert.ok(lines.length <= k);
+      assert.equal(hits.filter(Boolean).length, limit);
+      for (const [j, [a,b]] of ranges.entries()) {
+        const covered = lines.some(x => Number(a) / Number(unit) <= x && x <= Number(b) / Number(unit));
+        assert.equal(hits[j], covered);
+      }
+    }
+  }
+}
+// Compare with a separate search over every subset of grid points. Repeated,
+// nested, zero-length and touching intervals all occur in these 252 multisets.
+const intervals = [[0,0],[0,1],[0,2],[1,1],[1,2],[2,2]];
+let cases = 0;
+function checkIntervals(rows, start) {
+  if (rows.length < 5) {
+    for (let i = start; i < intervals.length; i++) checkIntervals([...rows, intervals[i]], i);
+    return;
+  }
+  cases++;
+  for (let k = 1; k <= 4; k++) {
+    let optimum = 0;
+    for (let mask = 1; mask < 8; mask++) {
+      const points = [0,1,2].filter(point => mask & (1 << point));
+      if (points.length > k) continue;
+      const n = rows.filter(([a,b]) => points.some(p => a <= p && p <= b)).length;
+      optimum = Math.max(optimum, n);
+    }
+    const {limit, layouts} = control.coverage(rows, k);
+    assert.equal(limit, optimum);
+    for (const {hits, picks} of layouts) {
+      assert.equal(hits.filter(Boolean).length, limit);
+      assert.ok(picks.length <= k);
+      rows.forEach(([a,b], j) => assert.equal(hits[j], picks.some(p => a <= p && p <= b)));
+    }
+  }
+}
+checkIntervals([], 0);
+assert.equal(cases, 252);
+const edge = 10n ** 30n;
+assert.equal(control.coverage([[-edge, edge], [edge, 2n * edge]], 1).limit, 2);
+assert.equal(control.coverage([[-edge, edge], [edge + 1n, 2n * edge]], 1).limit, 1);
+console.log("Checked 24 synthetic predictions, five allowances and 252 interval sets.");
 assert.match(app, /href="#components"/);
 assert.match(index, /href="#tools"/);
 for (const name of ["moments", "moments-ui"]) assert.ok(index.includes('src="./' + name + '.js"'));
